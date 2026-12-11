@@ -121,6 +121,6 @@ export interface ToastMessage {
 export interface AdminUser {
   email: string;
   name: string;
-  role: 'Demo Administrator';
+  role: 'Administrator' | 'Demo Administrator';
   signedInAt: string;
 }

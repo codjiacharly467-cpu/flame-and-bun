@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { AlertCircle, ArrowLeft, Eye, EyeOff, Lock, ShieldAlert, Sparkles } from 'lucide-react';
 import { DEMO_ADMIN_CREDENTIALS, useStore } from '../../context/StoreContext';
+import { isSupabaseConfigured } from '../../lib/supabase';
 import { BrandLogo } from '../../components/BrandLogo';
 import { PageMeta } from '../../components/PageMeta';
 import { isValidEmail } from '../../utils/formatters';
@@ -17,6 +18,7 @@ export const AdminLoginPage: React.FC = () => {
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
     if (adminUser) {
@@ -30,7 +32,7 @@ export const AdminLoginPage: React.FC = () => {
     setError('');
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
 
@@ -43,7 +45,9 @@ export const AdminLoginPage: React.FC = () => {
       return;
     }
 
-    const res = loginAdmin(email, password);
+    setSubmitting(true);
+    const res = await loginAdmin(email, password);
+    setSubmitting(false);
     if (!res.ok) {
       setError(res.error || 'Authentication failed.');
       return;
@@ -90,32 +94,41 @@ export const AdminLoginPage: React.FC = () => {
               </p>
             </div>
 
-            {/* Honest Security Notice */}
-            <div className="rounded-2xl bg-obsidian border border-flame/30 p-4 space-y-2 text-xs">
-              <div className="flex items-center gap-2 font-bold text-flame uppercase tracking-wider">
-                <ShieldAlert className="w-4 h-4 shrink-0" />
-                Frontend Demo Mode Notice
-              </div>
-              <p className="text-muted leading-relaxed">
-                This portfolio demonstration uses client-side simulated authentication and{' '}
-                <code className="text-cream">localStorage</code>. For production deployments,
-                connect Supabase Auth &amp; server-side role verification.
-              </p>
-              <div className="pt-1 flex flex-wrap items-center justify-between gap-2 border-t border-white/10">
-                <div className="font-mono text-[11px] text-cream/90">
-                  <div>Email: {DEMO_ADMIN_CREDENTIALS.email}</div>
-                  <div>Pass: {DEMO_ADMIN_CREDENTIALS.password}</div>
+            {/* Auth Mode Notice */}
+            {!isSupabaseConfigured ? (
+              <div className="rounded-2xl bg-obsidian border border-flame/30 p-4 space-y-2 text-xs">
+                <div className="flex items-center gap-2 font-bold text-flame uppercase tracking-wider">
+                  <ShieldAlert className="w-4 h-4 shrink-0" />
+                  Frontend Demo Mode Notice
                 </div>
-                <button
-                  type="button"
-                  onClick={handleFillDemo}
-                  className="inline-flex items-center gap-1 rounded-lg bg-flame/15 border border-flame/40 px-2.5 py-1.5 text-[11px] font-bold text-flame hover:bg-flame hover:text-obsidian transition-colors"
-                >
-                  <Sparkles className="w-3 h-3" />
-                  Fill Demo Login
-                </button>
+                <p className="text-muted leading-relaxed">
+                  This portfolio demonstration uses client-side simulated authentication and{' '}
+                  <code className="text-cream">localStorage</code>. For production deployments,
+                  connect Supabase Auth &amp; server-side role verification.
+                </p>
+                <div className="pt-1 flex flex-wrap items-center justify-between gap-2 border-t border-white/10">
+                  <div className="font-mono text-[11px] text-cream/90">
+                    <div>Email: {DEMO_ADMIN_CREDENTIALS.email}</div>
+                    <div>Pass: {DEMO_ADMIN_CREDENTIALS.password}</div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleFillDemo}
+                    className="inline-flex items-center gap-1 rounded-lg bg-flame/15 border border-flame/40 px-2.5 py-1.5 text-[11px] font-bold text-flame hover:bg-flame hover:text-obsidian transition-colors"
+                  >
+                    <Sparkles className="w-3 h-3" />
+                    Fill Demo Login
+                  </button>
+                </div>
               </div>
-            </div>
+            ) : (
+              <div className="rounded-2xl bg-obsidian border border-emerald-500/30 p-3.5 text-xs text-emerald-300">
+                <strong className="uppercase tracking-wider block mb-0.5">
+                  Supabase Secure Authentication
+                </strong>
+                Sign in with your authorized administrator email and password.
+              </div>
+            )}
 
             {error && (
               <div
@@ -176,10 +189,11 @@ export const AdminLoginPage: React.FC = () => {
 
               <button
                 type="submit"
-                className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-flame px-5 py-3.5 text-xs font-extrabold uppercase tracking-wider text-obsidian hover:bg-flame-hover transition-colors"
+                disabled={submitting}
+                className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-flame px-5 py-3.5 text-xs font-extrabold uppercase tracking-wider text-obsidian hover:bg-flame-hover transition-colors disabled:opacity-60"
               >
                 <Lock className="w-4 h-4" />
-                Access Admin Dashboard
+                {submitting ? 'Signing In...' : 'Access Admin Dashboard'}
               </button>
             </form>
           </div>
