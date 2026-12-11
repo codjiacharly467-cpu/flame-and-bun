@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>FLAME &amp; BUN — Guide Complet d'Utilisation et de Conception</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 18mm 16mm 20mm 16mm;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      color: #1A1A1A;
+      line-height: 1.55;
+      font-size: 10pt;
+      margin: 0;
+      padding: 0;
+      background: #FFFFFF;
+    }
+    /* Cover Page */
+    .cover {
+      page-break-after: always;
+      background: linear-gradient(145deg, #0B0B0B 0%, #1A1412 60%, #26160D 100%);
+      color: #F5F0E8;
+      padding: 48px 42px;
+      border-radius: 14px;
+      min-height: 252mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 2px solid #E87532;
+    }
+    .cover-badge {
+      display: inline-block;
+      background: rgba(232, 117, 50, 0.18);
+      border: 1px solid #E87532;
+      color: #F28646;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 9pt;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+    }
+    .cover h1 {
+      font-size: 36pt;
+      line-height: 1.05;
+      margin: 22px 0 12px 0;
+      color: #FFFFFF;
+      letter-spacing: -0.5px;
+      text-transform: uppercase;
+    }
+    .cover h1 span {
+      color: #E87532;
+      display: block;
+    }
+    .cover-sub {
+      font-size: 13pt;
+      color: #D6CFC5;
+      max-width: 500px;
+      margin-top: 12px;
+    }
+    .cover-parts {
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .cover-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-left: 4px solid #E87532;
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .cover-card h3 {
+      margin: 0 0 6px 0;
+      font-size: 11pt;
+      color: #E87532;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+    .cover-card p {
+      margin: 0;
+      font-size: 9.5pt;
+      color: #E6E0D7;
+    }
+    .cover-footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      padding-top: 16px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 8.5pt;
+      color: #A5A5A5;
+    }
+
+    /* Part Dividers */
+    .part-banner {
+      page-break-before: always;
+      background: #151515;
+      color: #FFFFFF;
+      padding: 28px 26px;
+      border-radius: 12px;
+      border-left: 6px solid #E87532;
+      margin-bottom: 22px;
+    }
+    .part-banner .part-kicker {
+      color: #E87532;
+      font-size: 9pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+    .part-banner h2 {
+      margin: 6px 0 8px 0;
+      font-size: 22pt;
+      color: #FFFFFF;
+      border: none;
+      padding: 0;
+      text-transform: uppercase;
+    }
+    .part-banner p {
+      margin: 0;
+      color: #D6CFC5;
+      font-size: 10pt;
+    }
+
+    /* Headings */
+    h2 {
+      color: #151515;
+      font-size: 16pt;
+      border-bottom: 2.5px solid #E87532;
+      padding-bottom: 5px;
+      margin-top: 26px;
+      margin-bottom: 12px;
+      page-break-after: avoid;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    h3 {
+      color: #C95C1F;
+      font-size: 12pt;
+      margin-top: 18px;
+      margin-bottom: 8px;
+      page-break-after: avoid;
+    }
+    h4 {
+      color: #151515;
+      font-size: 10.5pt;
+      margin-top: 12px;
+      margin-bottom: 5px;
+      page-break-after: avoid;
+    }
+    p {
+      margin: 6px 0 9px 0;
+    }
+    ul, ol {
+      margin: 6px 0 10px 0;
+      padding-left: 20px;
+    }
+    li {
+      margin-bottom: 4px;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 18px 0;
+      font-size: 8.8pt;
+    }
+    thead {
+      display: table-header-group;
+    }
+    tr {
+      page-break-inside: avoid;
+    }
+    th {
+      background: #151515;
+      color: #FFFFFF;
+      text-align: left;
+      padding: 7px 8px;
+      font-weight: 700;
+      font-size: 8.3pt;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      border: 1px solid #2A2A2A;
+    }
+    td {
+      padding: 6.5px 8px;
+      border: 1px solid #DCDCDC;
+      vertical-align: top;
+    }
+    tbody tr:nth-child(even) {
+      background: #FAF8F5;
+    }
+
+    /* Callouts & Boxes */
+    .callout {
+      background: #FDF6F0;
+      border-left: 4px solid #E87532;
+      padding: 11px 14px;
+      border-radius: 0 8px 8px 0;
+      margin: 12px 0;
+      page-break-inside: avoid;
+    }
+    .callout-info {
+      background: #F2F6FA;
+      border-left: 4px solid #2563EB;
+      padding: 11px 14px;
+      border-radius: 0 8px 8px 0;
+      margin: 12px 0;
+      page-break-inside: avoid;
+    }
+    .callout-warn {
+      background: #FEF2F2;
+      border-left: 4px solid #DC2626;
+      padding: 11px 14px;
+      border-radius: 0 8px 8px 0;
+      margin: 12px 0;
+      page-break-inside: avoid;
+    }
+    .callout strong, .callout-info strong, .callout-warn strong {
+      color: #151515;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 7.8pt;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .badge-real {
+      background: #DCFCE7;
+      color: #166534;
+    }
+    .badge-sim {
+      background: #FEF3C7;
+      color: #92400E;
+    }
+    .badge-vis {
+      background: #E5E7EB;
+      color: #374151;
+    }
+
+    /* Technique Cards */
+    .tech-card {
+      border: 1px solid #E2DDD5;
+      border-top: 3px solid #E87532;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      background: #FFFFFF;
+      page-break-inside: avoid;
+    }
+    .tech-card h4 {
+      margin: 0 0 8px 0;
+      font-size: 10.8pt;
+      color: #151515;
+    }
+    .tech-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 14px;
+      font-size: 9pt;
+    }
+    .tech-grid div {
+      background: #FAF8F5;
+      padding: 7px 9px;
+      border-radius: 6px;
+    }
+    .tech-label {
+      display: block;
+      font-size: 7.8pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #C95C1F;
+      margin-bottom: 2px;
+    }
+
+    /* Exercise Cards */
+    .exo-card {
+      border: 1px solid #DCDCDC;
+      border-left: 5px solid #151515;
+      border-radius: 8px;
+      padding: 12px 15px;
+      margin: 12px 0;
+      background: #FAFAFA;
+      page-break-inside: avoid;
+    }
+    .exo-card h4 {
+      margin: 0 0 6px 0;
+      color: #C95C1F;
+    }
+
+    /* Swatches */
+    .swatch-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 10px 0;
+    }
+    .swatch {
+      border: 1px solid #DDD;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 8.5pt;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #FFF;
+    }
+    .swatch-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1px solid rgba(0,0,0,0.2);
+      display: inline-block;
+    }
+
+    /* Simple visual diagram */
+    .flow-diagram {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin: 14px 0;
+      padding: 12px;
+      background: #151515;
+      border-radius: 10px;
+      color: #FFFFFF;
+      font-size: 8.2pt;
+      text-align: center;
+      page-break-inside: avoid;
+    }
+    .flow-step {
+      flex: 1;
+      background: #242424;
+      border: 1px solid #E87532;
+      border-radius: 7px;
+      padding: 8px 6px;
+    }
+    .flow-step strong {
+      display: block;
+      color: #F28646;
+      font-size: 8.5pt;
+      margin-bottom: 2px;
+    }
+    .flow-arrow {
+      color: #E87532;
+      font-weight: 900;
+      font-size: 13pt;
+    }
+    .toc-box {
+      background: #FAF8F5;
+      border: 1px solid #E5DFD5;
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+    }
+    .toc-box h3 {
+      margin-top: 0;
+    }
+    .page-break {
+      page-break-before: always;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- COVER PAGE -->
+  <div class="cover">
+    <div>
+      <span class="cover-badge">Manuel Officiel de Formation · Édition Complète</span>
+      <h1>FLAME &amp; BUN <span>Guide Complet du Site Web</span></h1>
+      <p class="cover-sub">
+        Manuel d'utilisation fonctionnel (visiteur &amp; administrateur) et cours pratique sur les
+        techniques de conception, d'ergonomie et de construction du site — expliqué sans code source.
+      </p>
+
+      <div class="cover-parts">
+        <div class="cover-card">
+          <h3>Partie I — Utiliser FLAME &amp; BUN</h3>
+          <p>
+            Présentation générale, navigation, guide complet des 8 pages publiques, inventaire exhaustif
+            de tous les boutons, parcours de commande, administration complète, glossaire, exercices
+            pratiques et limites actuelles.
+          </p>
+        </div>
+        <div class="cover-card">
+          <h3>Partie II — Comprendre sa Construction</h3>
+          <p>
+            Comment un développeur professionnel conçoit et réalise l'interface UI/UX, les éléments
+            visuels, l'interactivité, la gestion des données, l'espace administrateur, le design
+            responsive et la finition.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="cover-footer">
+      <span>Projet : FLAME &amp; BUN (Site Restaurant &amp; Console d'Administration)</span>
+      <span>Documentation vérifiée sur l'application réellement construite</span>
+    </div>
+  </div>
+
+  <!-- TABLE OF CONTENTS -->
+  <div class="toc-box">
+    <h3>Sommaire Général</h3>
+    <p><strong>PARTIE I — APPRENDRE À UTILISER FLAME &amp; BUN</strong></p>
+    <ol>
+      <li>Présentation générale du site</li>
+      <li>Découverte de la navigation</li>
+      <li>Guide de toutes les pages publiques (8 pages + page 404)</li>
+      <li>Inventaire exhaustif de tous les boutons et éléments interactifs</li>
+      <li>Guide complet du parcours client et du système de commande</li>
+      <li>Guide complet de l'espace administrateur</li>
+      <li>Glossaire des termes et notions e-commerce</li>
+      <li>Exercices pratiques progressifs (6 ateliers)</li>
+      <li>Limites actuelles, fonctionnalités réelles et simulations</li>
+    </ol>
+    <p style="margin-top: 12px;"><strong>PARTIE II — COMPRENDRE COMMENT FLAME &amp; BUN A ÉTÉ CONSTRUIT</strong></p>
+    <ol>
+      <li>Conception de l'interface et expérience utilisateur (UI/UX)</li>
+      <li>Construction des éléments visuels</li>
+      <li>Techniques d'interactivité</li>
+      <li>Techniques de gestion des données</li>
+      <li>Techniques de conception de l'espace administrateur</li>
+      <li>Techniques de design responsive</li>
+      <li>Techniques de finition professionnelle</li>
+    </ol>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- PARTIE I                                                              -->
+  <!-- ===================================================================== -->
+  <div class="part-banner">
+    <div class="part-kicker">Partie I</div>
+    <h2>Apprendre à utiliser FLAME &amp; BUN</h2>
+    <p>
+      Maîtrisez chaque page, chaque bouton, le parcours de commande client et l'ensemble des outils
+      de gestion de l'espace administrateur.
+    </p>
+  </div>
+
+  <!-- SECTION 1 -->
+  <h2>1. Présentation générale du site</h2>
+  <p>
+    <strong>FLAME &amp; BUN</strong> est un site web complet de restaurant gourmet urbain (burgers
+    smashés, poulet croustillant, frites garnies, wraps, boissons et desserts) doublé d'une
+    <strong>console d'administration</strong> permettant de gérer le catalogue, les commandes, les
+    clients et les paramètres du restaurant.
+  </p>
+  <p>Le site est divisé en deux grands espaces parfaitement synchronisés :</p>
+  <ul>
+    <li>
+      <strong>L'espace public (vitrine client) :</strong> accessible à tous les visiteurs. Il
+      permet de découvrir la marque, parcourir les <strong>30 produits</strong> répartis en
+      <strong>6 catégories</strong>, filtrer et rechercher des plats, consulter les détails, remplir
+      un panier et passer une commande de démonstration (livraison ou retrait au comptoir).
+    </li>
+    <li>
+      <strong>L'espace administrateur (console de gestion) :</strong> accessible via une page de
+      connexion. Il offre un tableau de bord avec indicateurs en temps réel, la gestion complète des
+      produits (ajout, modification, suppression, rupture de stock, mise en vedette), le suivi des
+      commandes, l'annuaire des clients et les réglages du restaurant.
+    </li>
+  </ul>
+
+  <div class="callout">
+    <strong>Transparence importante :</strong> FLAME &amp; BUN fonctionne actuellement en
+    <strong>mode démonstration local</strong>. Toutes vos actions (ajout au panier, passage de
+    commande, création de produit, changement de prix ou d'horaires) sont réellement fonctionnelles
+    et sauvegardées dans votre navigateur (<code>localStorage</code>), mais aucun paiement réel n'est
+    encaissé et aucun e-mail n'est envoyé à un serveur externe.
+  </div>
+
+  <!-- SECTION 2 -->
+  <h2>2. Découverte de la navigation</h2>
+  <p>
+    La navigation publique est conçue pour rester accessible en permanence grâce à une barre
+    supérieure dite <em>collante</em> (elle reste visible en haut de l'écran lorsque vous faites
+    défiler la page).
+  </p>
+  <ul>
+    <li>
+      <strong>Bandeau supérieur d'information (Demo Banner) :</strong> tout en haut de l'écran, il
+      indique <em>« Portfolio Demo Concept — FLAME &amp; BUN »</em> et propose un lien direct
+      <strong>Try Admin Console</strong> vers la connexion administrateur.
+    </li>
+    <li>
+      <strong>Logo FLAME &amp; BUN (à gauche) :</strong> cliquable depuis n'importe quelle page, il
+      ramène instantanément à la page d'accueil.
+    </li>
+    <li>
+      <strong>Liens principaux (au centre sur ordinateur) :</strong> <em>Home</em>, <em>Menu</em>,
+      <em>About</em>, <em>Locations</em> et <em>Contact</em>. La page active est soulignée en orange
+      braise (<em>Flame</em>).
+    </li>
+    <li>
+      <strong>Actions à droite :</strong>
+      <ul>
+        <li><strong>Admin</strong> (avec icône cadenas) : ouvre la connexion administrateur.</li>
+        <li><strong>Bag</strong> (avec icône sac et compteur numérique) : ouvre le tiroir latéral du panier.</li>
+        <li><strong>Order Now</strong> (bouton orange) : conduit directement à la page Menu.</li>
+        <li><strong>Menu Hamburger (sur mobile/tablette) :</strong> icône à trois traits qui déplie tous les liens dans un menu vertical.</li>
+      </ul>
+    </li>
+    <li>
+      <strong>Tiroir du panier (Cart Drawer) :</strong> panneau latéral qui glisse depuis la droite
+      sans quitter la page actuelle. Il affiche la barre de progression vers la livraison gratuite,
+      les articles, les boutons +/-, le sous-total et les boutons <em>View Cart</em> et
+      <em>Checkout</em>.
+    </li>
+    <li>
+      <strong>Notifications (Toasts) :</strong> petites bulles temporaires (3,6 secondes) qui
+      apparaissent à l'écran après une action (ex. <em>« Added to bag »</em>, <em>« Product updated »</em>)
+      et peuvent être fermées d'un clic.
+    </li>
+    <li>
+      <strong>Pied de page (Footer) :</strong> présent en bas de chaque page publique, organisé en 4
+      colonnes : présentation + réseaux sociaux (Instagram, TikTok, Facebook), liens <em>Explore</em>,
+      liens <em>Ordering &amp; Portal</em>, et coordonnées/horaires synchronisés avec l'administration.
+    </li>
+  </ul>
+
+  <!-- SECTION 3 -->
+  <h2>3. Guide de toutes les pages publiques</h2>
+  <p>
+    L'inspection réelle du site confirme la présence de <strong>8 pages publiques</strong> complètes,
+    plus une page d'erreur <strong>404</strong> si une adresse inconnue est saisie.
+  </p>
+
+  <h3>Page 1 : Home / Accueil (<code>/</code>)</h3>
+  <ul>
+    <li><strong>Objectif :</strong> séduire le visiteur dès la première seconde et l'inciter à explorer le menu ou commander.</li>
+    <li><strong>Utilité pour le visiteur :</strong> comprendre l'identité de la marque, voir les plats phares et accéder rapidement à une offre groupée.</li>
+    <li><strong>Sections présentes (8 sections) :</strong>
+      <ol>
+        <li><em>Hero Section :</em> grand titre « BOLD FLAVORS. REAL CRAVINGS. », 3 chiffres clés (100% bœuf maturé, 30 plats, 10 min), photo du Double Smash avec carte flottante d'ajout rapide.</li>
+        <li><em>Featured Signatures :</em> grille de 6 produits mis en vedette (synchronisée avec la case « Featured » de l'administration).</li>
+        <li><em>Our Craft &amp; Story :</em> présentation éditoriale avec photos, températures de cuisson (480°F, 24 HR) et deux cartes qualité.</li>
+        <li><em>Most Ordered Best Sellers :</em> top 4 des plats les plus populaires avec badges #1 à #4.</li>
+        <li><em>The Ember Feast Bundle :</em> offre groupée de 4 produits (Flame Classic, Crispy Chicken, Bacon Cheese Fries, Fresh Lemonade) avec prix total calculé en direct.</li>
+        <li><em>Word From the Counter :</em> 3 témoignages clients fictifs (clairement étiquetés comme démonstration).</li>
+        <li><em>Visit FLAME &amp; BUN :</em> coordonnées, horaires et aperçu de carte stylisée (purement visuel/fictif) du restaurant principal.</li>
+        <li><em>VIP Grill Club (Newsletter) :</em> formulaire d'inscription par e-mail (validation réelle, envoi simulé).</li>
+      </ol>
+    </li>
+    <li><strong>Boutons &amp; actions :</strong> <em>Explore Our Menu</em>, <em>Order Now</em>, <em>+ Add $14.90</em> (Double Smash), <em>View Full Menu</em>, <em>Read Our Full Story</em>, <em>Add Bundle to Bag</em> (ajoute les 4 articles et ouvre le panier), <em>Customize in Menu</em>, <em>All Demo Locations</em>, <em>Contact Us</em>, <em>View All 3 Demo Branches</em>, <em>Subscribe</em>, plus les boutons de chaque carte produit.</li>
+    <li><strong>Liens vers d'autres pages :</strong> Menu, Checkout, About, Locations, Contact.</li>
+  </ul>
+
+  <h3>Page 2 : Menu (<code>/menu</code>)</h3>
+  <ul>
+    <li><strong>Objectif :</strong> présenter l'intégralité du catalogue de 30 plats avec des outils de recherche et de filtrage rapides.</li>
+    <li><strong>Utilité pour le visiteur :</strong> trouver exactement ce qu'il veut manger selon ses goûts, son budget et la disponibilité.</li>
+    <li><strong>Sections présentes :</strong> en-tête avec compteur d'articles disponibles, barre de filtres collante (catégories, recherche, tranches de prix, curseur de prix maximum, tri, case « Available only »), grille de produits (1 à 3 colonnes selon l'écran) et état vide avec bouton de réinitialisation si aucun plat ne correspond.</li>
+    <li><strong>Boutons &amp; actions :</strong> 7 pilules de catégories (<em>All Products</em> + 6 catégories), barre de recherche instantanée, menu déroulant de tranche de prix, curseur <em>Max Price</em>, menu déroulant de tri, case à cocher <em>Available only</em>, bouton <em>Clear Filters</em> / <em>Reset All Filters</em>, et sur chaque carte : <em>Quick View</em> (ouvre la fiche détaillée) et <em>Add to Cart</em>.</li>
+    <li><strong>Ce qui se passe après chaque action :</strong> la grille se met à jour instantanément sans recharger la page. Un clic sur un produit ouvre sa fenêtre modale détaillée ; un clic sur <em>Add to Cart</em> incrémente le panier et affiche une notification.</li>
+  </ul>
+
+  <h3>Page 3 : About / À propos (<code>/about</code>)</h3>
+  <ul>
+    <li><strong>Objectif :</strong> raconter l'histoire de FLAME &amp; BUN et rassurer sur la qualité des ingrédients.</li>
+    <li><strong>Utilité pour le visiteur :</strong> découvrir la philosophie culinaire du restaurant.</li>
+    <li><strong>Sections présentes :</strong> en-tête éditorial avec 2 photos, « Four Pillars Of The Pass » (4 cartes de valeurs), et « From Buttermilk Brine To Warm Brioche » (3 visuels de préparation).</li>
+    <li><strong>Boutons &amp; liens :</strong> bouton <em>Explore All 30 Dishes</em> menant vers <code>/menu</code>.</li>
+  </ul>
+
+  <h3>Page 4 : Locations / Nos restaurants (<code>/locations</code>)</h3>
+  <ul>
+    <li><strong>Objectif :</strong> présenter les 3 établissements de démonstration (Downtown Foundry en flagship, Midtown Arcade, Westside Market).</li>
+    <li><strong>Utilité pour le visiteur :</strong> consulter les adresses, horaires, téléphones, e-mails et services (terrasse, retrait tardif, etc.). Les horaires et coordonnées du restaurant principal se mettent à jour automatiquement depuis les paramètres admin.</li>
+    <li><strong>Boutons &amp; actions :</strong> sur chaque carte, <em>Directions</em> ouvre une fenêtre modale d'aperçu d'adresse (fictive) avec boutons <em>Close</em> et <em>Start Order</em> ; <em>Order Here</em> mène directement au Menu.</li>
+  </ul>
+
+  <h3>Page 5 : Contact (<code>/contact</code>)</h3>
+  <ul>
+    <li><strong>Objectif :</strong> permettre aux visiteurs de contacter le restaurant ou de consulter ses canaux directs.</li>
+    <li><strong>Sections présentes :</strong> en-tête, colonne gauche « Direct Channels » (adresse, téléphone, e-mail, horaires, liens Instagram et TikTok) et colonne droite « Send A Message » (formulaire de contact).</li>
+    <li><strong>Actions &amp; résultats :</strong> le formulaire valide les 4 champs obligatoires (Nom, E-mail, Sujet, Message d'au moins 10 caractères). Au clic sur <em>Submit Demo Inquiry</em>, un message de confirmation vert apparaît et une notification toast confirme l'enregistrement simulé (aucun e-mail réel n'est envoyé).</li>
+  </ul>
+
+  <h3>Page 6 : Cart / Panier (<code>/cart</code>)</h3>
+  <ul>
+    <li><strong>Objectif :</strong> offrir une vue complète et détaillée du panier avant de passer commande.</li>
+    <li><strong>Sections présentes :</strong> en-tête avec compteur et bouton <em>Clear Bag</em>, liste détaillée des articles (photo, catégorie, nom, badge « Sold Out » si devenu indisponible, note cuisine, boutons +/-, prix unitaire et total ligne, icône poubelle), et encadré latéral « Order Summary » (sous-total, frais de livraison estimés, total estimé).</li>
+    <li><strong>Sécurité intégrée :</strong> si un produit du panier est passé en rupture de stock depuis l'administration, un bandeau rouge bloque le bouton <em>Proceed to Checkout</em> jusqu'à sa suppression.</li>
+    <li><strong>Boutons &amp; liens :</strong> <em>Clear Bag</em>, <em>-</em>, <em>+</em>, icône suppression, <em>Proceed to Checkout</em> (vers <code>/checkout</code>), <em>Continue Adding Items</em> (vers <code>/menu</code>), ou <em>Explore Menu</em> si le panier est vide.</li>
+  </ul>
+
+  <h3>Page 7 : Checkout / Commande (<code>/checkout</code>)</h3>
+  <ul>
+    <li><strong>Objectif :</strong> finaliser la commande en choisissant le mode de réception et en saisissant les coordonnées.</li>
+    <li><strong>Sections présentes :</strong> lien retour <em>Back to Bag</em>, bandeau d'information sur le mode démo, étape 1 <em>Fulfillment Method</em> (<em>Local Delivery</em> ou <em>Counter Pickup</em>), étape 2 <em>Customer Details</em> (Nom, E-mail, Téléphone, Adresse si livraison, Instructions optionnelles), et résumé latéral de la commande.</li>
+    <li><strong>Actions &amp; résultats :</strong> au clic sur <em>Place Simulated Demo Order</em>, les champs sont vérifiés. Si tout est valide, une commande numérotée (ex. <code>FB-2026-4821</code>) est créée, enregistrée dans le navigateur, ajoutée au tableau de bord admin et au profil client, le panier est vidé et le visiteur est redirigé vers la page de confirmation.</li>
+  </ul>
+
+  <h3>Page 8 : Order Confirmation / Confirmation de commande (<code>/order-confirmation/:orderId</code>)</h3>
+  <ul>
+    <li><strong>Objectif :</strong> confirmer la prise en compte de la commande et afficher un reçu détaillé.</li>
+    <li><strong>Sections présentes :</strong> icône de validation verte, numéro de commande et date/heure, notice expliquant la sauvegarde locale, grille Réception &amp; Statut actuel (<em>Pending</em>), instructions éventuelles, reçu détaillé article par article avec sous-total, frais et total, encadré « Next Steps », et deux boutons d'action : <em>Order More Food</em> (vers Menu) et <em>Track in Admin Demo</em> (vers les commandes admin).</li>
+  </ul>
+
+  <p>
+    <strong>Page bonus — Page 404 (Route inconnue) :</strong> si un visiteur tape une adresse qui
+    n'existe pas, une page claire « 404 — Page Not Found » s'affiche avec un bouton <em>Back to Home</em>.
+  </p>
+
+  <!-- SECTION 4 -->
+  <h2 class="page-break">4. Inventaire exhaustif de tous les boutons et éléments interactifs</h2>
+  <p>
+    Voici l'inventaire complet de tous les boutons, icônes, filtres et contrôles réellement présents
+    sur FLAME &amp; BUN (espace public et espace administrateur).
+  </p>
+
+  <h3>A. Navigation globale, Panier &amp; Modales publiques</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Nom / Élément</th>
+        <th>Emplacement</th>
+        <th>Fonction</th>
+        <th>Action au clic</th>
+        <th>Résultat visible</th>
+        <th>Destination</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Try Admin Console</strong></td>
+        <td>Bandeau tout en haut (toutes pages publiques)</td>
+        <td>Accès rapide à l'administration</td>
+        <td>Redirige vers la connexion admin</td>
+        <td>Écran de connexion admin</td>
+        <td><code>/admin/login</code></td>
+      </tr>
+      <tr>
+        <td><strong>Logo FLAME &amp; BUN</strong></td>
+        <td>Barre de navigation (gauche)</td>
+        <td>Retour à l'accueil</td>
+        <td>Navigue vers l'accueil</td>
+        <td>Page d'accueil affichée</td>
+        <td><code>/</code></td>
+      </tr>
+      <tr>
+        <td><strong>Home / Menu / About / Locations / Contact</strong></td>
+        <td>Barre de navigation (centre) &amp; Menu mobile</td>
+        <td>Navigation entre les pages publiques</td>
+        <td>Change la page active</td>
+        <td>Nouvelle page + soulignement orange</td>
+        <td>Pages correspondantes</td>
+      </tr>
+      <tr>
+        <td><strong>Admin</strong> (icône cadenas)</td>
+        <td>Barre de navigation (droite) &amp; Menu mobile</td>
+        <td>Ouvrir le portail administrateur</td>
+        <td>Navigue vers la connexion admin</td>
+        <td>Formulaire de connexion</td>
+        <td><code>/admin/login</code></td>
+      </tr>
+      <tr>
+        <td><strong>Bag + compteur</strong> (icône sac)</td>
+        <td>Barre de navigation (droite)</td>
+        <td>Consulter le panier rapidement</td>
+        <td>Ouvre le tiroir latéral du panier</td>
+        <td>Panneau glissant depuis la droite</td>
+        <td>Tiroir Panier (overlay)</td>
+      </tr>
+      <tr>
+        <td><strong>Order Now</strong></td>
+        <td>Barre de navigation (droite) &amp; Menu mobile</td>
+        <td>Accès direct à la commande</td>
+        <td>Ouvre le catalogue complet</td>
+        <td>Page Menu affichée</td>
+        <td><code>/menu</code></td>
+      </tr>
+      <tr>
+        <td><strong>Menu Hamburger (☰ / ✕)</strong></td>
+        <td>Barre de navigation (mobile/tablette)</td>
+        <td>Afficher/masquer le menu mobile</td>
+        <td>Bascule l'ouverture du tiroir mobile</td>
+        <td>Liste verticale des pages affichée ou cachée</td>
+        <td>Menu déroulant mobile</td>
+      </tr>
+      <tr>
+        <td><strong>Icône ✕ (Fermer)</strong></td>
+        <td>Tiroir panier, Modale produit, Modale Directions, Modales Admin</td>
+        <td>Fermer la fenêtre ouverte</td>
+        <td>Ferme l'overlay (aussi via touche Échap)</td>
+        <td>Retour à la page dessous</td>
+        <td>Page actuelle</td>
+      </tr>
+      <tr>
+        <td><strong>Boutons – et +</strong></td>
+        <td>Modale produit, Tiroir panier, Page Panier</td>
+        <td>Modifier la quantité d'un article</td>
+        <td>Diminue ou augmente (min 1, max 99 ; 0 supprime du panier)</td>
+        <td>Quantité et prix recalculés en direct</td>
+        <td>Même écran</td>
+      </tr>
+      <tr>
+        <td><strong>Icône Poubelle (Supprimer)</strong></td>
+        <td>Tiroir panier &amp; Page Panier</td>
+        <td>Retirer un article du panier</td>
+        <td>Supprime la ligne concernée</td>
+        <td>Article retiré + toast d'information</td>
+        <td>Même écran</td>
+      </tr>
+      <tr>
+        <td><strong>View Cart / Checkout / Browse Menu</strong></td>
+        <td>Bas du tiroir panier</td>
+        <td>Aller au panier complet, payer ou parcourir</td>
+        <td>Ferme le tiroir et navigue</td>
+        <td>Page Panier, Checkout ou Menu</td>
+        <td><code>/cart</code>, <code>/checkout</code> ou <code>/menu</code></td>
+      </tr>
+      <tr>
+        <td><strong>Icônes Instagram / TikTok / Facebook</strong></td>
+        <td>Pied de page (toutes pages) &amp; page Contact</td>
+        <td>Liens vers les réseaux sociaux</td>
+        <td>Ouvre l'URL configurée dans un nouvel onglet</td>
+        <td>Nouvel onglet vers le réseau social</td>
+        <td>URL externe</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>B. Cartes Produits, Filtres du Menu &amp; Pages Publiques</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Nom / Élément</th>
+        <th>Emplacement</th>
+        <th>Fonction</th>
+        <th>Action au clic / saisie</th>
+        <th>Résultat visible</th>
+        <th>Destination</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Image / Titre / Quick View (icône œil)</strong></td>
+        <td>Chaque carte produit (Accueil &amp; Menu)</td>
+        <td>Voir la fiche complète du plat</td>
+        <td>Ouvre la modale produit</td>
+        <td>Photo, calories, temps, allergènes, note cuisine</td>
+        <td>Modale Produit</td>
+      </tr>
+      <tr>
+        <td><strong>+ Add to Cart</strong> (ou <em>Unavailable</em>)</td>
+        <td>Bas de chaque carte produit</td>
+        <td>Ajouter 1 unité au panier</td>
+        <td>Ajoute au panier (désactivé si Sold Out)</td>
+        <td>Compteur panier +1 et notification toast</td>
+        <td>Même page</td>
+      </tr>
+      <tr>
+        <td><strong>Add · $XX.XX</strong></td>
+        <td>Bas de la modale produit</td>
+        <td>Ajouter la quantité choisie + note cuisine</td>
+        <td>Ajoute au panier et ferme la modale</td>
+        <td>Panier mis à jour + notification</td>
+        <td>Page précédente</td>
+      </tr>
+      <tr>
+        <td><strong>Pilules de catégories (All + 6)</strong></td>
+        <td>Page Menu (barre collante)</td>
+        <td>Filtrer par famille de plats</td>
+        <td>Sélectionne la catégorie active</td>
+        <td>Pilule orange + grille filtrée</td>
+        <td>Même page</td>
+      </tr>
+      <tr>
+        <td><strong>Champ de recherche (icône loupe)</strong></td>
+        <td>Page Menu</td>
+        <td>Chercher par nom, ingrédient ou mot-clé</td>
+        <td>Filtre à chaque lettre tapée</td>
+        <td>Liste réduite instantanément</td>
+        <td>Même page</td>
+      </tr>
+      <tr>
+        <td><strong>Menu déroulant Tranche de prix</strong></td>
+        <td>Page Menu</td>
+        <td>Filtrer (&lt;$8, $8–$12, &gt;$12)</td>
+        <td>Applique la tranche choisie</td>
+        <td>Grille filtrée en direct</td>
+        <td>Même page</td>
+      </tr>
+      <tr>
+        <td><strong>Curseur Max Price</strong></td>
+        <td>Page Menu</td>
+        <td>Fixer un plafond de prix précis</td>
+        <td>Glisser de $5 au prix max</td>
+        <td>Seuls les plats ≤ plafond restent affichés</td>
+        <td>Même page</td>
+      </tr>
+      <tr>
+        <td><strong>Menu déroulant Sort (Tri)</strong></td>
+        <td>Page Menu</td>
+        <td>Ordonner les résultats</td>
+        <td>Popularité, Prix croissant/décroissant, A–Z, Z–A</td>
+        <td>Cartes réordonnées immédiatement</td>
+        <td>Même page</td>
+      </tr>
+      <tr>
+        <td><strong>Case « Available only »</strong></td>
+        <td>Page Menu</td>
+        <td>Masquer les plats en rupture</td>
+        <td>Coche/décoche le filtre</td>
+        <td>Les plats Sold Out disparaissent</td>
+        <td>Même page</td>
+      </tr>
+      <tr>
+        <td><strong>Clear Filters / Reset All Filters</strong></td>
+        <td>Page Menu (si filtre actif ou aucun résultat)</td>
+        <td>Tout réinitialiser</td>
+        <td>Remet tous les filtres à zéro</td>
+        <td>Les 30 plats réapparaissent</td>
+        <td>Même page</td>
+      </tr>
+      <tr>
+        <td><strong>+ Add $14.90 / Add Bundle to Bag</strong></td>
+        <td>Page Accueil (Hero &amp; Ember Feast)</td>
+        <td>Ajout rapide du Double Smash ou du menu 4 plats</td>
+        <td>Ajoute 1 ou 4 produits au panier</td>
+        <td>Panier mis à jour (le bundle ouvre le tiroir)</td>
+        <td>Même page / Tiroir</td>
+      </tr>
+      <tr>
+        <td><strong>Subscribe / Submit Demo Inquiry</strong></td>
+        <td>Accueil (Newsletter) &amp; Contact</td>
+        <td>Valider et simuler l'envoi du formulaire</td>
+        <td>Vérifie les champs puis simule l'envoi</td>
+        <td>Message d'erreur ou confirmation verte</td>
+        <td>Même page</td>
+      </tr>
+      <tr>
+        <td><strong>Directions / Order Here</strong></td>
+        <td>Page Locations (sur chaque restaurant)</td>
+        <td>Voir l'adresse ou commander</td>
+        <td>Ouvre la modale d'adresse ou va au Menu</td>
+        <td>Modale Directions ou page Menu</td>
+        <td>Modale ou <code>/menu</code></td>
+      </tr>
+      <tr>
+        <td><strong>Clear Bag / Proceed to Checkout</strong></td>
+        <td>Page Panier</td>
+        <td>Vider le panier ou passer à la commande</td>
+        <td>Vide tout ou ouvre le Checkout</td>
+        <td>Panier vidé ou formulaire Checkout</td>
+        <td>Même page ou <code>/checkout</code></td>
+      </tr>
+      <tr>
+        <td><strong>Local Delivery / Counter Pickup</strong></td>
+        <td>Page Checkout (Étape 1)</td>
+        <td>Choisir livraison ou retrait</td>
+        <td>Bascule le mode, les frais et le champ adresse</td>
+        <td>Frais ajustés ($3.99/$0) et champ adresse affiché/masqué</td>
+        <td>Même page</td>
+      </tr>
+      <tr>
+        <td><strong>Place Simulated Demo Order</strong></td>
+        <td>Page Checkout</td>
+        <td>Valider la commande de démonstration</td>
+        <td>Valide le formulaire, crée la commande, vide le panier</td>
+        <td>Redirection vers le reçu de confirmation</td>
+        <td><code>/order-confirmation/:id</code></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>C. Espace Administrateur (Connexion &amp; Console)</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Nom / Élément</th>
+        <th>Emplacement</th>
+        <th>Fonction</th>
+        <th>Action au clic</th>
+        <th>Résultat visible</th>
+        <th>Destination</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Fill Demo Login</strong></td>
+        <td>Connexion Admin</td>
+        <td>Pré-remplir les identifiants de démo</td>
+        <td>Remplit e-mail et mot de passe</td>
+        <td>Champs prêts à être validés</td>
+        <td>Même page</td>
+      </tr>
+      <tr>
+        <td><strong>Icône Œil / Œil barré</strong></td>
+        <td>Champ mot de passe (Connexion Admin)</td>
+        <td>Afficher ou masquer le mot de passe</td>
+        <td>Bascule entre texte clair et points</td>
+        <td>Mot de passe lisible ou masqué</td>
+        <td>Même champ</td>
+      </tr>
+      <tr>
+        <td><strong>Access Admin Dashboard</strong></td>
+        <td>Connexion Admin</td>
+        <td>Se connecter à la console</td>
+        <td>Vérifie les identifiants et ouvre la session</td>
+        <td>Redirection vers le Dashboard + toast</td>
+        <td><code>/admin/dashboard</code></td>
+      </tr>
+      <tr>
+        <td><strong>Menu latéral (5 onglets)</strong></td>
+        <td>Barre latérale gauche (Admin)</td>
+        <td>Naviguer entre Dashboard, Products, Orders, Customers, Settings</td>
+        <td>Change la section admin affichée</td>
+        <td>Onglet actif en orange + badge rouge/orange sur Orders</td>
+        <td>Pages <code>/admin/*</code></td>
+      </tr>
+      <tr>
+        <td><strong>View Public Website / Sign Out</strong></td>
+        <td>Bas de la barre latérale Admin</td>
+        <td>Retourner sur le site ou se déconnecter</td>
+        <td>Ouvre l'accueil ou détruit la session admin</td>
+        <td>Site public ou page de connexion</td>
+        <td><code>/</code> ou <code>/admin/login</code></td>
+      </tr>
+      <tr>
+        <td><strong>Add Product / Edit / Poubelle</strong></td>
+        <td>Admin → Menu &amp; Products</td>
+        <td>Créer, modifier ou supprimer un plat</td>
+        <td>Ouvre la modale formulaire ou confirmation</td>
+        <td>Catalogue public et admin mis à jour en direct</td>
+        <td>Modales CRUD</td>
+      </tr>
+      <tr>
+        <td><strong>Available / Sold Out</strong> (pastille)</td>
+        <td>Tableau Produits (Admin)</td>
+        <td>Basculer la disponibilité en 1 clic</td>
+        <td>Inverse l'état disponible/rupture</td>
+        <td>Pastille verte ↔ rouge ; bloqué sur le site public</td>
+        <td>Même tableau</td>
+      </tr>
+      <tr>
+        <td><strong>Featured / Standard</strong> (étoile)</td>
+        <td>Tableau Produits (Admin)</td>
+        <td>Mettre en vedette sur l'accueil</td>
+        <td>Active/désactive l'étoile</td>
+        <td>Le plat apparaît ou disparaît de l'accueil</td>
+        <td>Même tableau</td>
+      </tr>
+      <tr>
+        <td><strong>Upload Photo / Sélecteur 30 photos</strong></td>
+        <td>Modale Produit (Admin)</td>
+        <td>Changer la photo d'un produit</td>
+        <td>Charge un fichier (&lt;2 Mo) ou choisit une photo studio</td>
+        <td>Aperçu immédiat de l'image</td>
+        <td>Modale Produit</td>
+      </tr>
+      <tr>
+        <td><strong>Sélecteur de statut + Bouton View</strong></td>
+        <td>Admin → Orders</td>
+        <td>Changer le statut ou voir le détail d'une commande</td>
+        <td>Met à jour le statut ou ouvre la modale complète</td>
+        <td>Badge coloré mis à jour + KPI Dashboard recalculés</td>
+        <td>Même page / Modale</td>
+      </tr>
+      <tr>
+        <td><strong>View Orders</strong></td>
+        <td>Admin → Customers</td>
+        <td>Consulter l'historique d'un client</td>
+        <td>Ouvre la fiche client complète</td>
+        <td>Coordonnées + liste de toutes ses commandes</td>
+        <td>Modale Client</td>
+      </tr>
+      <tr>
+        <td><strong>Save Settings / Reset Demo Data</strong></td>
+        <td>Admin → Restaurant Settings</td>
+        <td>Enregistrer les réglages ou tout remettre à zéro</td>
+        <td>Sauvegarde en direct ou ouvre la confirmation de reset</td>
+        <td>Site mis à jour partout ou données d'origine restaurées</td>
+        <td>Même page / Modale</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- SECTION 5 -->
+  <h2 class="page-break">5. Guide complet du parcours client et du système de commande</h2>
+  <p>Voici le cheminement complet d'un client qui souhaite commander un repas sur FLAME &amp; BUN :</p>
+
+  <div class="flow-diagram">
+    <div class="flow-step"><strong>1. Découverte</strong>Accueil / Menu</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><strong>2. Sélection</strong>Filtres &amp; Fiche Plat</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><strong>3. Panier</strong>Quantités &amp; Notes</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><strong>4. Checkout</strong>Livraison / Retrait</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><strong>5. Reçu</strong>Confirmation &amp; Admin</div>
+  </div>
+
+  <ol>
+    <li><strong>Trouver un produit :</strong> depuis l'Accueil (produits vedettes, best-sellers, bundle) ou depuis la page <strong>Menu</strong> qui regroupe les 30 plats.</li>
+    <li><strong>Naviguer entre les catégories :</strong> cliquer sur l'une des 6 pilules : <em>Signature Burgers</em>, <em>Chicken Burgers</em>, <em>Crispy &amp; Sides</em>, <em>Loaded Fries</em>, <em>Wraps</em> ou <em>Drinks &amp; Desserts</em> (ou <em>All Products</em>).</li>
+    <li><strong>Rechercher un produit :</strong> taper un mot dans la barre de recherche (ex. « bacon », « spicy », « brownie »). La recherche analyse le nom, la description et les tags.</li>
+    <li><strong>Utiliser les filtres :</strong> combiner la tranche de prix (&lt;$8, $8–$12, &gt;$12), le curseur de prix maximum et la case <em>Available only</em> pour masquer les ruptures de stock.</li>
+    <li><strong>Trier les produits :</strong> choisir entre <em>Popularité</em>, <em>Prix croissant</em>, <em>Prix décroissant</em>, <em>Nom A–Z</em> ou <em>Nom Z–A</em>.</li>
+    <li><strong>Consulter les détails :</strong> cliquer sur la photo, le titre ou le bouton <em>Quick View</em> d'un plat pour ouvrir sa fenêtre détaillée (description complète, calories, temps de préparation, niveau d'épice, allergènes).</li>
+    <li><strong>Ajouter au panier :</strong> soit directement via <em>+ Add to Cart</em> sur la carte (1 unité), soit depuis la fenêtre détaillée après avoir choisi la quantité et ajouté une <em>Kitchen Note</em> optionnelle (ex. « sans oignons »).</li>
+    <li><strong>Modifier les quantités :</strong> ouvrir le tiroir panier (icône <em>Bag</em>) ou la page <code>/cart</code>, puis utiliser les boutons <strong>–</strong> et <strong>+</strong> (jusqu'à 99 unités ; descendre à 0 retire l'article).</li>
+    <li><strong>Supprimer un produit :</strong> cliquer sur l'icône poubelle à côté de l'article, ou sur <em>Clear Bag</em> (sur la page Panier) pour tout vider.</li>
+    <li><strong>Consulter le montant total :</strong> le sous-total, les frais de livraison estimés et le total s'actualisent automatiquement à chaque modification. Une barre de progression dans le tiroir indique combien il manque pour obtenir la livraison gratuite.</li>
+    <li><strong>Choisir entre livraison et retrait :</strong> sur la page <strong>Checkout</strong>, sélectionner <em>Local Delivery</em> (affiche le champ Adresse) ou <em>Counter Pickup</em> (retrait au comptoir en ~12 min, toujours gratuit).</li>
+    <li><strong>Remplir les informations :</strong> renseigner Nom complet, E-mail, Téléphone, Adresse (si livraison) et d'éventuelles instructions.</li>
+    <li><strong>Valider la commande :</strong> cliquer sur <em>Place Simulated Demo Order</em>. Le formulaire vérifie que tous les champs requis sont valides et qu'aucun article n'est en rupture.</li>
+    <li><strong>Confirmation :</strong> la page <em>Order Confirmation</em> s'affiche avec un numéro unique (<code>FB-2026-XXXX</code>), le récapitulatif complet et le statut initial <strong>Pending</strong>.</li>
+  </ol>
+
+  <div class="callout-info">
+    <strong>Comment sont calculés les montants ?</strong><br />
+    • <strong>Sous-total (Subtotal) :</strong> somme de <em>(prix unitaire × quantité)</em> pour chaque article du panier.<br />
+    • <strong>Frais de livraison (Delivery Fee) :</strong> <strong>$0.00</strong> si vous choisissez le retrait au comptoir (<em>Pickup</em>) OU si le sous-total atteint ou dépasse le seuil de livraison gratuite (<strong>$35.00</strong> par défaut). Sinon, les frais standards s'appliquent (<strong>$3.99</strong> par défaut). Ces deux valeurs sont modifiables dans l'administration.<br />
+    • <strong>Montant Total :</strong> Sous-total + Frais de livraison.
+  </div>
+
+  <!-- SECTION 6 -->
+  <h2 class="page-break">6. Guide complet de l'espace administrateur</h2>
+  <p>
+    L'espace administrateur est conçu comme un véritable outil de gestion quotidienne pour le
+    propriétaire du restaurant. Toute modification effectuée ici est immédiatement visible par les
+    clients sur le site public.
+  </p>
+
+  <h3>A. Connexion et déconnexion administrateur</h3>
+  <ul>
+    <li><strong>Accès :</strong> cliquez sur <em>Admin</em> dans la barre de navigation, sur <em>Try Admin Console</em> tout en haut, ou rendez-vous sur <code>/admin/login</code>.</li>
+    <li><strong>Identifiants de démonstration :</strong> E-mail <code>admin@flameandbun.demo</code> · Mot de passe <code>FlameAdmin2026!</code>. Le bouton <strong>Fill Demo Login</strong> remplit ces deux champs en un clic.</li>
+    <li><strong>Afficher / masquer le mot de passe :</strong> cliquez sur l'icône <strong>œil</strong> à droite du champ mot de passe.</li>
+    <li><strong>Connexion :</strong> cliquez sur <em>Access Admin Dashboard</em>. Si une erreur survient, un bandeau rouge vous l'indique.</li>
+    <li><strong>Déconnexion :</strong> cliquez sur le bouton rouge <strong>Sign Out</strong> en bas de la barre latérale gauche.</li>
+  </ul>
+
+  <h3>B. Dashboard (Tableau de bord — <code>/admin/dashboard</code>)</h3>
+  <p>Tous les chiffres du Dashboard sont calculés en direct à partir des commandes, clients et produits enregistrés :</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Indicateur / Bloc</th>
+        <th>Signification</th>
+        <th>Comment l'interpréter</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Demo Revenue</strong></td>
+        <td>Chiffre d'affaires total des commandes non annulées.</td>
+        <td>Mesure les ventes cumulées. Baisse si une commande passe en <em>Cancelled</em>.</td>
+      </tr>
+      <tr>
+        <td><strong>Total Orders</strong></td>
+        <td>Nombre total de commandes enregistrées (avec détail terminées / en attente).</td>
+        <td>Évalue le volume d'activité global du restaurant.</td>
+      </tr>
+      <tr>
+        <td><strong>Pending</strong></td>
+        <td>Nombre de commandes en attente de confirmation.</td>
+        <td>Indique l'urgence en cuisine : ce sont les tickets à traiter en priorité.</td>
+      </tr>
+      <tr>
+        <td><strong>Avg. Ticket (Average Order Value)</strong></td>
+        <td>Panier moyen par commande active (Revenu ÷ Commandes non annulées).</td>
+        <td>Aide à savoir combien dépense un client en moyenne (utile pour ajuster le seuil de livraison gratuite).</td>
+      </tr>
+      <tr>
+        <td><strong>Customers</strong></td>
+        <td>Nombre de profils clients enregistrés.</td>
+        <td>Augmente automatiquement lorsqu'un nouveau client passe commande.</td>
+      </tr>
+      <tr>
+        <td><strong>Menu Items</strong></td>
+        <td>Nombre total de plats au catalogue et nombre actuellement disponibles.</td>
+        <td>Permet de repérer rapidement si des plats sont en rupture de stock.</td>
+      </tr>
+      <tr>
+        <td><strong>Recorded Revenue By Date</strong></td>
+        <td>Graphique en barres des revenus par jour (jusqu'aux 7 derniers jours actifs).</td>
+        <td>Visualise les pics d'activité quotidiens ; survoler une barre affiche le détail.</td>
+      </tr>
+      <tr>
+        <td><strong>Order Status Distribution</strong></td>
+        <td>Barre segmentée en couleurs montrant la part de chaque statut (%).</td>
+        <td>Donne un aperçu instantané de l'avancement global des commandes.</td>
+      </tr>
+      <tr>
+        <td><strong>Best-Selling Items</strong></td>
+        <td>Top 5 des produits les plus vendus (en unités vendues et revenu généré).</td>
+        <td>Identifie vos plats stars pour gérer vos stocks et promotions.</td>
+      </tr>
+      <tr>
+        <td><strong>Recent Demo Orders</strong></td>
+        <td>Tableau des 6 dernières commandes avec lien <em>Manage All Orders</em>.</td>
+        <td>Accès rapide aux derniers tickets reçus.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>C. Gestion des produits (<code>/admin/products</code>)</h3>
+  <p>
+    Cette page permet de gérer l'intégralité du menu (recherche, filtres par catégorie et
+    disponibilité, tri par nom ou prix).
+  </p>
+  <ul>
+    <li><strong>Ajouter un produit :</strong> cliquez sur <em>+ Add Product</em>, remplissez le nom, la catégorie, le prix, les calories, le niveau d'épice, la description, choisissez une photo (parmi les 30 photos studio ou en important un fichier image &lt; 2 Mo), cochez <em>Available</em> et/ou <em>Featured</em>, puis cliquez sur <em>Create Product</em>. <strong>Conséquence :</strong> le plat apparaît immédiatement dans le menu public.</li>
+    <li><strong>Modifier un produit (prix, description, catégorie, photo) :</strong> cliquez sur <em>Edit</em> sur la ligne du produit, modifiez les champs souhaités puis cliquez sur <em>Save Changes</em>. <strong>Conséquence :</strong> le nouveau prix ou texte s'actualise partout (menu, accueil, panier).</li>
+    <li><strong>Supprimer un produit :</strong> cliquez sur l'icône poubelle rouge puis confirmez dans la fenêtre. <strong>Conséquence :</strong> le plat disparaît du menu public et est retiré des paniers en cours.</li>
+    <li><strong>Rendre disponible / indisponible :</strong> cliquez directement sur la pastille <em>Available</em> (verte) ou <em>Sold Out</em> (rouge) dans le tableau. <strong>Conséquence :</strong> un plat <em>Sold Out</em> s'affiche grisé avec le badge « Sold Out » et son bouton <em>Add to Cart</em> est désactivé.</li>
+    <li><strong>Mettre en vedette :</strong> cliquez sur le bouton étoile <em>Featured / Standard</em>. <strong>Conséquence :</strong> le plat est affiché (ou retiré) de la section « Featured Signatures » de la page d'accueil.</li>
+  </ul>
+
+  <h3>D. Gestion des commandes (<code>/admin/orders</code>)</h3>
+  <p>
+    Consultez toutes les commandes, filtrez par statut, recherchez par numéro/nom/e-mail ou triez par
+    date ou montant. Cliquez sur <strong>View</strong> pour ouvrir la fiche complète (coordonnées du
+    client, adresse, instructions spéciales, articles commandés et montants).
+  </p>
+  <p><strong>Signification des 7 statuts de commande :</strong></p>
+  <ul>
+    <li><strong>Pending (En attente) :</strong> commande tout juste reçue, pas encore validée. Incrémente le compteur d'alerte dans le menu latéral.</li>
+    <li><strong>Confirmed (Confirmée) :</strong> commande acceptée par le restaurant.</li>
+    <li><strong>Preparing (En préparation) :</strong> la cuisine est en train de préparer les plats.</li>
+    <li><strong>Ready for pickup (Prête pour retrait) :</strong> la commande attend le client au comptoir.</li>
+    <li><strong>Out for delivery (En cours de livraison) :</strong> le livreur est en route.</li>
+    <li><strong>Completed (Terminée) :</strong> commande livrée ou remise au client.</li>
+    <li><strong>Cancelled (Annulée) :</strong> commande annulée. <strong>Conséquence importante :</strong> son montant est immédiatement exclu du chiffre d'affaires, du panier moyen, du graphique et des best-sellers du Dashboard.</li>
+  </ul>
+
+  <h3>E. Gestion des clients (<code>/admin/customers</code>)</h3>
+  <p>
+    L'annuaire liste tous les clients (données initiales + clients créés automatiquement lors d'une
+    commande sur le site). Utilisez la barre de recherche (nom, e-mail ou téléphone) pour trouver un
+    client, puis cliquez sur <strong>View Orders</strong> pour ouvrir sa fiche détaillée : coordonnées,
+    adresse par défaut, dépense totale cumulée (hors commandes annulées) et historique complet de ses
+    commandes.
+  </p>
+
+  <h3>F. Paramètres du restaurant (<code>/admin/settings</code>)</h3>
+  <p>
+    Modifiez ici les informations globales du restaurant puis cliquez sur <strong>Save Settings</strong> :
+  </p>
+  <ul>
+    <li><strong>Restaurant Name &amp; Logo Wordmark :</strong> met à jour le nom dans le bandeau, le logo, le pied de page et les titres des onglets du navigateur.</li>
+    <li><strong>Brand Description :</strong> met à jour la présentation dans le pied de page.</li>
+    <li><strong>Contact Email, Phone Number, Flagship Address, Weekday &amp; Weekend Hours :</strong> met à jour en direct l'Accueil, la page Locations (restaurant principal), la page Contact et le Pied de page.</li>
+    <li><strong>Delivery Fee &amp; Free Delivery Threshold :</strong> modifie instantanément le calcul des frais de livraison dans le panier, le Checkout et le bandeau de l'offre Ember Feast.</li>
+    <li><strong>Social Links (Instagram, TikTok, Facebook) :</strong> met à jour les liens des icônes sociales.</li>
+    <li><strong>Reset Demo Data :</strong> bouton en haut à droite qui ouvre une confirmation et restaure les 30 produits, commandes, clients et réglages d'origine (tout en vous gardant connecté).</li>
+  </ul>
+
+  <!-- SECTION 7 -->
+  <h2 class="page-break">7. Glossaire des termes et notions</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 22%;">Terme</th>
+        <th>Explication simple avec exemple tiré de FLAME &amp; BUN</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>CTA (Call To Action)</strong></td><td>Bouton d'appel à l'action conçu pour guider le visiteur vers une étape clé. Exemple : les boutons orange <em>Order Now</em> ou <em>Explore Our Menu</em>.</td></tr>
+      <tr><td><strong>Hero Section</strong></td><td>La grande section d'ouverture tout en haut de la page d'accueil qui capte l'attention (« BOLD FLAVORS. REAL CRAVINGS. » + photo du Double Smash).</td></tr>
+      <tr><td><strong>Featured Products</strong></td><td>Produits mis en vedette manuellement par l'administrateur pour apparaître sur la page d'accueil.</td></tr>
+      <tr><td><strong>Best Sellers</strong></td><td>Les plats les plus populaires ou les plus commandés (ex. le Top 4 sur l'accueil et le Top 5 sur le Dashboard).</td></tr>
+      <tr><td><strong>Cart (Panier)</strong></td><td>L'espace où le client rassemble ses plats avant de payer (tiroir latéral <em>Bag</em> et page <code>/cart</code>).</td></tr>
+      <tr><td><strong>Checkout</strong></td><td>L'étape finale de commande où le client choisit livraison/retrait et saisit ses coordonnées.</td></tr>
+      <tr><td><strong>CRUD</strong></td><td>Sigle anglais pour <em>Create, Read, Update, Delete</em> (Créer, Lire, Modifier, Supprimer) — les 4 actions possibles sur vos produits dans l'admin.</td></tr>
+      <tr><td><strong>Dashboard</strong></td><td>Tableau de bord de pilotage réunissant les chiffres clés, graphiques et commandes récentes.</td></tr>
+      <tr><td><strong>Pending / Completed</strong></td><td><em>Pending</em> = commande en attente de traitement ; <em>Completed</em> = commande livrée ou récupérée.</td></tr>
+      <tr><td><strong>Revenue</strong></td><td>Chiffre d'affaires total généré par les commandes non annulées.</td></tr>
+      <tr><td><strong>Average Order Value</strong></td><td>Panier moyen (<em>Avg. Ticket</em>) : montant moyen dépensé par commande.</td></tr>
+      <tr><td><strong>Responsive Design</strong></td><td>Capacité du site à s'adapter automatiquement aux écrans d'ordinateur, tablette et smartphone.</td></tr>
+      <tr><td><strong>localStorage</strong></td><td>Mémoire intégrée à votre navigateur web qui conserve vos produits, commandes et panier même si vous fermez l'onglet.</td></tr>
+      <tr><td><strong>Frontend / Backend</strong></td><td>Le <em>Frontend</em> est tout ce que vous voyez et utilisez dans le navigateur. Le <em>Backend</em> est le serveur distant (base de données, paiements, e-mails) à connecter pour une mise en ligne réelle.</td></tr>
+      <tr><td><strong>Modale &amp; Toast</strong></td><td>Une <em>Modale</em> est une fenêtre qui s'ouvre par-dessus la page (ex. fiche produit). Un <em>Toast</em> est une petite notification temporaire de confirmation.</td></tr>
+    </tbody>
+  </table>
+
+  <!-- SECTION 8 -->
+  <h2>8. Exercices pratiques progressifs</h2>
+
+  <div class="exo-card">
+    <h4>Exercice 1 : Ajouter un burger au panier et modifier sa quantité</h4>
+    <p><strong>Étapes :</strong> 1. Allez sur la page <em>Menu</em>. 2. Cliquez sur la pilule <em>Signature Burgers</em>. 3. Cliquez sur <em>+ Add to Cart</em> sous <em>Flame Classic</em>. 4. Cliquez sur l'icône <em>Bag</em> en haut à droite. 5. Cliquez deux fois sur le bouton <strong>+</strong>.</p>
+    <p><strong>Résultat attendu :</strong> Le compteur affiche <code>3</code>, le sous-total passe à <code>$35.70</code> et la barre verte indique que vous avez débloqué la livraison gratuite.</p>
+  </div>
+
+  <div class="exo-card">
+    <h4>Exercice 2 : Passer une commande de démonstration</h4>
+    <p><strong>Étapes :</strong> 1. Depuis le tiroir panier rempli, cliquez sur <em>Checkout</em>. 2. Choisissez <em>Counter Pickup</em> (vérifiez que les frais passent à <em>Free</em>). 3. Remplissez Nom, E-mail et Téléphone. 4. Cliquez sur <em>Place Simulated Demo Order</em>.</p>
+    <p><strong>Résultat attendu :</strong> Vous arrivez sur la page de confirmation avec un numéro <code>FB-2026-XXXX</code>, le panier est vidé et la commande est visible dans <em>Admin → Orders</em>.</p>
+  </div>
+
+  <div class="exo-card">
+    <h4>Exercice 3 : Ajouter un nouveau produit depuis l'administration</h4>
+    <p><strong>Étapes :</strong> 1. Connectez-vous à l'admin (<code>/admin/login</code> → <em>Fill Demo Login</em> → <em>Access Admin Dashboard</em>). 2. Allez dans <em>Menu &amp; Products</em>. 3. Cliquez sur <em>+ Add Product</em>. 4. Créez un burger « Truffle Smash » à <code>16.50</code>, cochez <em>Available</em> et <em>Featured</em>, puis cliquez sur <em>Create Product</em>. 5. Cliquez sur <em>View Public Website</em>.</p>
+    <p><strong>Résultat attendu :</strong> « Truffle Smash » apparaît immédiatement dans le Menu public (31 plats) et dans les produits vedettes de l'accueil.</p>
+  </div>
+
+  <div class="exo-card">
+    <h4>Exercice 4 : Modifier le prix d'un produit</h4>
+    <p><strong>Étapes :</strong> 1. Dans <em>Admin → Menu &amp; Products</em>, recherchez <em>Double Smash</em>. 2. Cliquez sur <em>Edit</em>. 3. Changez le prix de <code>14.90</code> à <code>15.90</code> et cliquez sur <em>Save Changes</em>. 4. Retournez sur la page <em>Menu</em>.</p>
+    <p><strong>Résultat attendu :</strong> Le prix du Double Smash est immédiatement mis à jour à <code>$15.90</code> sur le site public.</p>
+  </div>
+
+  <div class="exo-card">
+    <h4>Exercice 5 : Modifier le statut d'une commande</h4>
+    <p><strong>Étapes :</strong> 1. Dans <em>Admin → Orders</em>, repérez votre commande de l'Exercice 2 (en statut <em>Pending</em>). 2. Ouvrez le menu déroulant de sa colonne <em>Update Status</em> et sélectionnez <em>Completed</em>. 3. Allez sur le <em>Dashboard</em>.</p>
+    <p><strong>Résultat attendu :</strong> Une notification confirme le changement, le compteur <em>Pending</em> diminue de 1 et le compteur <em>Completed</em> augmente de 1.</p>
+  </div>
+
+  <div class="exo-card">
+    <h4>Exercice 6 : Modifier les horaires du restaurant</h4>
+    <p><strong>Étapes :</strong> 1. Allez dans <em>Admin → Restaurant Settings</em>. 2. Modifiez le champ <em>Weekday Hours</em> (ex. <code>Mon – Thu: 11:30 AM – 10:30 PM</code>). 3. Cliquez sur <em>Save Settings</em>. 4. Cliquez sur <em>View Public Website</em> et vérifiez le pied de page et la page <em>Contact</em>.</p>
+    <p><strong>Résultat attendu :</strong> Les nouveaux horaires s'affichent immédiatement sur l'Accueil, Locations, Contact et le Pied de page. (Vous pouvez ensuite cliquer sur <em>Reset Demo Data</em> dans Settings pour tout remettre d'origine.)</p>
+  </div>
+
+  <!-- SECTION 9 -->
+  <h2>9. Limites actuelles et fonctionnalités simulées</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Catégorie</th>
+        <th>État</th>
+        <th>Détails dans FLAME &amp; BUN</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Navigation, filtres, tri, recherche, panier, CRUD produits, statuts commandes, KPI, réglages</td>
+        <td><span class="badge badge-real">Réel &amp; Opérationnel</span></td>
+        <td>Tout fonctionne véritablement et en temps réel dans votre navigateur avec sauvegarde persistante.</td>
+      </tr>
+      <tr>
+        <td>Paiement, envoi de commandes en cuisine, Newsletter, Formulaire Contact, Authentification Admin</td>
+        <td><span class="badge badge-sim">Simulé localement</span></td>
+        <td>Validés et enregistrés localement pour la démonstration. Nécessitent un serveur (backend), une passerelle de paiement (ex. Stripe) et un service d'e-mails pour la production.</td>
+      </tr>
+      <tr>
+        <td>Carte sur l'Accueil, Modale Directions, Témoignages clients, 3 adresses de restaurants</td>
+        <td><span class="badge badge-vis">Visuel / Fictif</span></td>
+        <td>Éléments de présentation conçus pour le portfolio. À remplacer par une vraie carte (Google Maps) et vos vraies adresses/avis lors du lancement commercial.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ===================================================================== -->
+  <!-- PARTIE II                                                             -->
+  <!-- ===================================================================== -->
+  <div class="part-banner">
+    <div class="part-kicker">Partie II</div>
+    <h2>Comprendre comment FLAME &amp; BUN a été construit</h2>
+    <p>
+      Cours pratique de conception et de construction web : découvrez les méthodes, principes UX/UI
+      et mécanismes professionnels utilisés pour créer chaque partie de votre site — sans code source.
+    </p>
+  </div>
+
+  <!-- A. UI/UX -->
+  <h2>A. Conception de l'interface et expérience utilisateur (UI/UX)</h2>
+
+  <div class="tech-card">
+    <h4>1. Architecture de page, hiérarchie visuelle et cohérence</h4>
+    <div class="tech-grid">
+      <div><span class="tech-label">Objectif</span>Guider naturellement l'œil du visiteur vers l'information la plus importante sans jamais le fatiguer ni le perdre.</div>
+      <div><span class="tech-label">Principe de fonctionnement</span>Alterner les fonds sombres (<em>Obsidian</em> et <em>Charcoal</em>), utiliser des tailles de titres décroissantes et conserver les mêmes repères (barre de navigation, pied de page) sur toutes les pages.</div>
+      <div><span class="tech-label">Méthode de construction</span>1. Découper chaque page en blocs logiques (en-tête, contenu, action). 2. Définir une échelle de tailles (grand titre, sous-titre, texte courant). 3. Appliquer des marges généreuses pour laisser « respirer » le contenu.</div>
+      <div><span class="tech-label">Application dans FLAME &amp; BUN</span>Sur l'Accueil, chaque section alterne entre fond noir profond et gris anthracite, avec une petite étiquette orange au-dessus de chaque grand titre blanc en majuscules.</div>
+    </div>
+    <p style="margin-top:8px; font-size:8.8pt;"><strong>Autres utilisations :</strong> sites vitrines haut de gamme, boutiques e-commerce, pages de lancement produit.</p>
+  </div>
+
+  <div class="tech-card">
+    <h4>2. Système de couleurs et typographies (Identité visuelle)</h4>
+    <div class="swatch-row">
+      <span class="swatch"><span class="swatch-dot" style="background:#0B0B0B;"></span>Obsidian (#0B0B0B) — Fond principal</span>
+      <span class="swatch"><span class="swatch-dot" style="background:#151515;"></span>Charcoal (#151515) — Cartes &amp; sections</span>
+      <span class="swatch"><span class="swatch-dot" style="background:#E87532;"></span>Flame (#E87532) — Actions &amp; braise</span>
+      <span class="swatch"><span class="swatch-dot" style="background:#F5F0E8;"></span>Cream (#F5F0E8) — Texte doux</span>
+    </div>
+    <div class="tech-grid">
+      <div><span class="tech-label">Objectif</span>Créer une ambiance culinaire « grill &amp; braise » immédiatement mémorable tout en garantissant un contraste élevé pour la lecture.</div>
+      <div><span class="tech-label">Principe de fonctionnement</span>Associer 3 familles de polices complémentaires : une police condensée et puissante pour les titres (<em>Barlow Condensed</em>), une police très lisible pour les textes (<em>Plus Jakarta Sans</em>) et une police à chasse fixe pour les prix et chiffres (<em>JetBrains Mono</em>).</div>
+      <div><span class="tech-label">Application dans FLAME &amp; BUN</span>La couleur orange <em>Flame</em> est réservée exclusivement aux éléments importants (prix, boutons d'achat, liens actifs) : l'utilisateur sait instantanément où cliquer.</div>
+      <div><span class="tech-label">Autres utilisations</span>Toute marque souhaitant affirmer un positionnement fort (restauration, sport, tech, luxe).</div>
+    </div>
+  </div>
+
+  <div class="tech-card">
+    <h4>3. Placement stratégique des CTA et réduction des étapes</h4>
+    <div class="tech-grid">
+      <div><span class="tech-label">Objectif</span>Maximiser le nombre de visiteurs qui passent commande en supprimant toute friction inutile.</div>
+      <div><span class="tech-label">Principe de fonctionnement</span>Placer un bouton d'action clair dès le premier écran (au-dessus de la ligne de flottaison), puis proposer des raccourcis d'ajout direct sans obliger à changer de page.</div>
+      <div><span class="tech-label">Application dans FLAME &amp; BUN</span>Bouton <em>Order Now</em> toujours visible dans la barre haute, ajout direct <em>+ Add</em> sur le Hero, le Bundle et chaque carte produit, et tiroir panier qui évite un aller-retour vers une autre page.</div>
+      <div><span class="tech-label">Autres utilisations</span>Plateformes de livraison, réservation d'hôtels, abonnements SaaS.</div>
+    </div>
+  </div>
+
+  <!-- B. ELEMENTS VISUELS -->
+  <h2 class="page-break">B. Construction des éléments visuels</h2>
+
+  <div class="tech-card">
+    <h4>1. Grille de produits et Cartes de produits (Analyse approfondie)</h4>
+    <p style="font-size:9pt;">
+      La grille de produits est le cœur d'un site de commande en ligne. Au lieu d'une simple liste
+      verticale qui oblige à faire défiler longtemps, les plats sont organisés en <strong>cartes
+      uniformes alignées en grille</strong> :
+    </p>
+    <ul style="font-size:8.9pt;">
+      <li><strong>Pourquoi une grille ?</strong> Elle permet de comparer visuellement 3 à 4 plats d'un seul coup d'œil (photo, nom, prix, calories).</li>
+      <li><strong>Choix du nombre de colonnes :</strong> 3 colonnes sur ordinateur pour le Menu (équilibre idéal entre taille de photo et densité), 4 colonnes pour les Best Sellers, 2 colonnes sur tablette et 1 colonne sur smartphone.</li>
+      <li><strong>Dimensions cohérentes :</strong> toutes les photos sont recadrées en carré parfait (ratio 1:1) et les descriptions sont limitées à 2 lignes maximum afin que tous les boutons <em>Add to Cart</em> restent parfaitement alignés en bas de carte.</li>
+      <li><strong>Espaces entre les cartes :</strong> un espacement régulier crée une séparation nette et évite la sensation de surcharge visuelle.</li>
+    </ul>
+    <p style="font-size:8.8pt;"><strong>Autres utilisations :</strong> catalogues e-commerce, galeries immobilières, plateformes de streaming.</p>
+  </div>
+
+  <div class="tech-card">
+    <h4>2. Barre de navigation collante, Section Hero, Modales, Tableaux et Formulaires</h4>
+    <div class="tech-grid">
+      <div><span class="tech-label">Barre collante (Sticky)</span>Reste fixée en haut lors du défilement avec un léger flou d'arrière-plan pour conserver le contexte visuel sans gêner la lecture.</div>
+      <div><span class="tech-label">Section Hero</span>Combine promesse forte à gauche et visuel appétissant à droite sur 12 colonnes (6 + 6), avec preuve sociale (3 chiffres clés) intégrée.</div>
+      <div><span class="tech-label">Fenêtres Modales</span>Affichent un contenu riche (fiche produit, détails commande, formulaire CRUD) par-dessus un fond assombri, fermables d'un clic extérieur ou via la touche Échap.</div>
+      <div><span class="tech-label">Tableaux &amp; Formulaires</span>Les tableaux admin alignent les données avec en-têtes clairs et défilement horizontal sur petit écran. Les formulaires regroupent les champs par thèmes avec étiquettes explicites et messages d'erreur ciblés.</div>
+    </div>
+  </div>
+
+  <!-- C. INTERACTIVITE -->
+  <h2>C. Techniques d'interactivité</h2>
+
+  <div class="tech-card">
+    <h4>1. Recherche instantanée, combinaison de filtres et système de tri</h4>
+    <div class="tech-grid">
+      <div><span class="tech-label">Objectif</span>Permettre de trouver un plat précis parmi 30 en moins de 3 secondes.</div>
+      <div><span class="tech-label">Principe de fonctionnement</span>À chaque frappe ou clic, l'application passe la liste complète dans un « entonnoir » successif : catégorie → disponibilité → mot-clé → tranche de prix → prix max → tri final.</div>
+      <div><span class="tech-label">Application dans FLAME &amp; BUN</span>Sur la page Menu, vous pouvez par exemple filtrer <em>Signature Burgers</em> + <em>Available only</em> + prix ≤ $14 + tri <em>Prix croissant</em> : tous les critères se cumulent sans jamais recharger la page.</div>
+      <div><span class="tech-label">Autres utilisations</span>Sites de voyage, boutiques de vêtements, annuaires professionnels.</div>
+    </div>
+  </div>
+
+  <div class="tech-card">
+    <h4>2. Panier dynamique, calculs automatiques, notifications et validation</h4>
+    <div class="tech-grid">
+      <div><span class="tech-label">Panier &amp; Calculs</span>Le sous-total, le compteur du badge, la barre de livraison gratuite et le total final sont recalculés automatiquement à chaque clic sur <strong>+</strong>, <strong>–</strong> ou <em>Supprimer</em>.</div>
+      <div><span class="tech-label">Notifications (Toasts)</span>Confirment visuellement chaque action discrète (ex. ajout au panier) puis disparaissent seules pour ne pas interrompre la navigation.</div>
+      <div><span class="tech-label">Validation de formulaires</span>Avant d'accepter une commande ou un message, le site vérifie le format de l'e-mail, la longueur du téléphone ou de l'adresse et affiche un message rouge précis sous le champ concerné.</div>
+      <div><span class="tech-label">Navigation fluide (SPA)</span>Passer d'une page à l'autre ne recharge pas tout le site : seul le contenu central change instantanément, tout en remontant automatiquement en haut de page.</div>
+    </div>
+  </div>
+
+  <!-- D. GESTION DES DONNEES -->
+  <h2 class="page-break">D. Techniques de gestion des données</h2>
+
+  <div class="tech-card">
+    <h4>1. Organisation du catalogue, persistance locale et synchronisation temps réel</h4>
+    <div class="tech-grid">
+      <div><span class="tech-label">Catalogue structuré</span>Chaque produit possède une fiche structurée (identifiant unique, nom, catégorie, prix, photo associée, disponibilité, vedette, calories, allergènes).</div>
+      <div><span class="tech-label">Panier &amp; Données persistants</span>Grâce au <code>localStorage</code> du navigateur, votre panier, vos nouveaux produits et vos commandes restent enregistrés même après fermeture ou actualisation de la page.</div>
+      <div><span class="tech-label">Synchronisation Admin ↔ Public</span>Le site utilise une source de données centrale partagée : modifier un prix ou un horaire dans l'administration met instantanément à jour le site public (et même un autre onglet ouvert en parallèle).</div>
+      <div><span class="tech-label">Stockage local vs Base de données</span>Le stockage local est idéal pour une démo rapide car il fonctionne sans serveur, mais les données restent privées sur votre appareil. Une <strong>base de données serveur</strong> est indispensable en production pour partager les commandes entre tous les clients et le restaurant.</div>
+    </div>
+  </div>
+
+  <!-- E. ESPACE ADMIN -->
+  <h2>E. Techniques de conception de l'espace administrateur</h2>
+
+  <div class="tech-card">
+    <h4>1. Dashboard décisionnel, interface CRUD et protection d'accès</h4>
+    <div class="tech-grid">
+      <div><span class="tech-label">Dashboard &amp; KPI</span>Les 6 cartes KPI en haut résument la santé du restaurant en un coup d'œil, suivies des graphiques de tendance et des tableaux détaillés (principe de lecture du général vers le particulier).</div>
+      <div><span class="tech-label">Interface CRUD</span>La page Produits réunit création (modale), lecture (tableau filtrable), modification (modale pré-remplie + boutons rapides 1 clic) et suppression (avec fenêtre de confirmation pour éviter les erreurs).</div>
+      <div><span class="tech-label">Protection des routes</span>Un « gardien » vérifie avant d'afficher toute page <code>/admin/*</code> si l'administrateur est connecté ; sinon, il le redirige automatiquement vers <code>/admin/login</code>.</div>
+      <div><span class="tech-label">Démo vs Production</span>L'authentification actuelle vérifie les identifiants dans le navigateur (parfait pour la démo). En production, la vérification doit impérativement se faire côté serveur avec mots de passe chiffrés et jetons sécurisés.</div>
+    </div>
+  </div>
+
+  <!-- F. RESPONSIVE -->
+  <h2>F. Techniques de design responsive</h2>
+
+  <div class="tech-card">
+    <h4>1. Conception Mobile-First et points de rupture (Breakpoints)</h4>
+    <div class="tech-grid">
+      <div><span class="tech-label">Objectif</span>Offrir une expérience aussi agréable sur un smartphone tenu d'une main que sur un grand écran d'ordinateur.</div>
+      <div><span class="tech-label">Principe (Mobile-First)</span>On conçoit d'abord la mise en page pour petit écran (1 colonne), puis on ajoute des colonnes à mesure que l'écran s'élargit grâce à des paliers appelés <em>breakpoints</em> (tablette, ordinateur portable, grand écran).</div>
+      <div><span class="tech-label">Application dans FLAME &amp; BUN</span>La barre de navigation se transforme en menu hamburger sur mobile ; la barre latérale admin devient un tiroir glissant ; les grilles passent de 1 à 2 puis 3 ou 4 colonnes ; les tableaux admin deviennent défilables horizontalement.</div>
+      <div><span class="tech-label">Images adaptatives</span>Les photos s'ajustent automatiquement à la largeur de leur conteneur sans jamais se déformer ni déborder de l'écran.</div>
+    </div>
+  </div>
+
+  <!-- G. FINITION -->
+  <h2>G. Techniques de finition professionnelle</h2>
+
+  <div class="tech-card">
+    <h4>1. Micro-interactions, performance, accessibilité et SEO</h4>
+    <div class="tech-grid">
+      <div><span class="tech-label">Animations &amp; Survol</span>Légère élévation des cartes produits au survol, zoom doux sur les photos, apparition fluide des sections et effet d'enfoncement au clic sur les boutons.</div>
+      <div><span class="tech-label">Performance &amp; Images</span>Les images situées plus bas dans la page utilisent le <strong>chargement différé (lazy loading)</strong> : elles ne se chargent que lorsque l'utilisateur s'en approche, ce qui accélère l'ouverture du site.</div>
+      <div><span class="tech-label">Accessibilité</span>Utilisation d'étiquettes descriptives pour les lecteurs d'écran, contrastes élevés, fermeture des fenêtres au clavier (touche Échap) et lien d'accès rapide au contenu principal.</div>
+      <div><span class="tech-label">SEO &amp; Tests</span>Chaque page met à jour automatiquement son titre et sa description pour les moteurs de recherche. Avant livraison, l'ensemble des parcours (filtres, panier, checkout, CRUD admin, responsive) est testé pour garantir l'absence d'erreur.</div>
+    </div>
+  </div>
+
+  <div class="callout" style="margin-top: 20px;">
+    <strong>Félicitations !</strong> Vous disposez désormais d'une maîtrise complète de votre site
+    <strong>FLAME &amp; BUN</strong>, aussi bien pour l'utiliser et le présenter à des clients que pour
+    comprendre les choix professionnels qui ont guidé sa conception.
+  </div>
+
+</body>
+</html>
