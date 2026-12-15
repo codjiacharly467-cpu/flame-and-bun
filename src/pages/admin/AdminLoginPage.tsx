@@ -58,8 +58,8 @@ export const AdminLoginPage: React.FC = () => {
   return (
     <>
       <PageMeta
-        title={`Admin Login (Demo) — ${settings.name}`}
-        description="Sign in to the FLAME & BUN demonstration administration console."
+        title={`Admin Login — ${settings.name}`}
+        description="Sign in to the FLAME & BUN administration console."
       />
 
       <div className="min-h-screen bg-[#0B0B0B] text-white flex flex-col justify-center items-center px-4 py-12 relative overflow-hidden">
@@ -78,7 +78,7 @@ export const AdminLoginPage: React.FC = () => {
               Back to Website
             </Link>
             <span className="rounded-full bg-charcoal border border-white/10 px-3 py-1 text-[11px] font-semibold text-flame">
-              Demo Console
+              {isSupabaseConfigured ? 'Admin Console' : 'Demo Console'}
             </span>
           </div>
 
@@ -89,8 +89,8 @@ export const AdminLoginPage: React.FC = () => {
                 Admin Sign In
               </h1>
               <p className="text-xs text-muted leading-relaxed">
-                Manage the 30-item catalog, track demo orders, inspect customers, and update
-                restaurant settings.
+                Manage the menu catalog, track customer orders in real time, inspect customers, and
+                update restaurant settings.
               </p>
             </div>
 
@@ -154,7 +154,9 @@ export const AdminLoginPage: React.FC = () => {
                   autoComplete="username"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="admin@flameandbun.demo"
+                  placeholder={
+                    isSupabaseConfigured ? 'admin@yourrestaurant.com' : 'admin@flameandbun.demo'
+                  }
                   className="w-full rounded-xl bg-obsidian border border-white/15 px-4 py-3 text-sm text-white placeholder:text-muted/60 focus:outline-none focus:border-flame"
                 />
               </div>

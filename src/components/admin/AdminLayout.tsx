@@ -23,11 +23,17 @@ const ADMIN_NAV = [
 ];
 
 export const AdminLayout: React.FC = () => {
-  const { adminUser, logoutAdmin, settings, orders } = useStore();
+  const { adminUser, logoutAdmin, settings, orders, isLiveBackend } = useStore();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const navigate = useNavigate();
 
   const pendingCount = orders.filter((o) => o.status === 'Pending').length;
+  const adminInitials = (adminUser?.name || adminUser?.email || 'AD')
+    .split(/[\s._-]+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase() || '')
+    .join('') || 'AD';
 
   useEffect(() => {
     if (!sidebarOpen) return;
@@ -59,14 +65,24 @@ export const AdminLayout: React.FC = () => {
         </button>
       </div>
 
-      {/* Demo mode pill */}
+      {/* Backend mode pill */}
       <div className="px-4 pt-4">
-        <div className="rounded-xl bg-flame/10 border border-flame/30 px-3 py-2 text-[11px] text-cream/90">
-          <span className="font-bold uppercase tracking-wider text-flame block">
-            Demo Admin Mode
-          </span>
-          Changes sync live via localStorage.
-        </div>
+        {isLiveBackend ? (
+          <div className="rounded-xl bg-emerald-500/10 border border-emerald-500/30 px-3 py-2 text-[11px] text-emerald-100/90">
+            <span className="font-bold uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
+              <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+              Live Database Connected
+            </span>
+            Orders &amp; menu sync in real time.
+          </div>
+        ) : (
+          <div className="rounded-xl bg-flame/10 border border-flame/30 px-3 py-2 text-[11px] text-cream/90">
+            <span className="font-bold uppercase tracking-wider text-flame block">
+              Demo Admin Mode
+            </span>
+            Changes sync live via localStorage.
+          </div>
+        )}
       </div>
 
       {/* Navigation */}
@@ -167,7 +183,9 @@ export const AdminLayout: React.FC = () => {
               <Menu className="w-4 h-4" />
             </button>
             <span className="text-xs font-semibold uppercase tracking-widest text-muted">
-              SaaS Restaurant Management · Demo
+              {isLiveBackend
+                ? `${settings.name} · Live Restaurant Console`
+                : 'SaaS Restaurant Management · Demo'}
             </span>
           </div>
 
@@ -177,7 +195,7 @@ export const AdminLayout: React.FC = () => {
               <p className="text-[11px] text-muted">{adminUser?.email}</p>
             </div>
             <div className="h-9 w-9 rounded-full bg-flame/20 border border-flame/50 flex items-center justify-center font-display font-bold text-flame text-sm">
-              AM
+              {adminInitials}
             </div>
           </div>
         </header>

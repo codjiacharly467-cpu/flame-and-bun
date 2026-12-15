@@ -6,7 +6,7 @@ import { PageMeta } from '../../components/PageMeta';
 import { isValidEmail } from '../../utils/formatters';
 
 export const AdminSettingsPage: React.FC = () => {
-  const { settings, updateSettings, resetDemoData } = useStore();
+  const { settings, updateSettings, resetDemoData, isLiveBackend } = useStore();
   const [form, setForm] = useState<RestaurantSettings>(settings);
   const [formError, setFormError] = useState('');
   const [confirmResetOpen, setConfirmResetOpen] = useState(false);
@@ -25,7 +25,7 @@ export const AdminSettingsPage: React.FC = () => {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [confirmResetOpen]);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setFormError('');
 
@@ -50,7 +50,7 @@ export const AdminSettingsPage: React.FC = () => {
       return;
     }
 
-    updateSettings({
+    await updateSettings({
       ...form,
       deliveryFee: Number(Math.max(0, Number(form.deliveryFee) || 0).toFixed(2)),
       freeDeliveryThreshold: Number(
@@ -77,14 +77,16 @@ export const AdminSettingsPage: React.FC = () => {
               fee calculations.
             </p>
           </div>
-          <button
-            type="button"
-            onClick={() => setConfirmResetOpen(true)}
-            className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-charcoal px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-cream hover:border-flame/50 hover:text-flame transition-colors self-start"
-          >
-            <RotateCcw className="w-3.5 h-3.5" />
-            Reset Demo Data
-          </button>
+          {!isLiveBackend && (
+            <button
+              type="button"
+              onClick={() => setConfirmResetOpen(true)}
+              className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-charcoal px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-cream hover:border-flame/50 hover:text-flame transition-colors self-start"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+              Reset Demo Data
+            </button>
+          )}
         </div>
 
         <form
@@ -190,7 +192,7 @@ export const AdminSettingsPage: React.FC = () => {
               htmlFor="settings-address"
               className="block text-xs font-bold uppercase tracking-wider text-cream mb-1.5"
             >
-              Flagship Address (Demo)
+              {isLiveBackend ? 'Flagship Address' : 'Flagship Address (Demo)'}
             </label>
             <input
               id="settings-address"

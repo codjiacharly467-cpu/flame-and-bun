@@ -20,6 +20,7 @@ export const STORAGE_KEYS = {
   products: 'fb_products_v1',
   cart: 'fb_cart_v1',
   orders: 'fb_orders_v1',
+  receipts: 'fb_customer_receipts_v1',
   customers: 'fb_customers_v1',
   settings: 'fb_settings_v1',
   admin: 'fb_admin_session_v1',
@@ -191,7 +192,7 @@ export function sanitizeOrders(raw: unknown): Order[] {
       deliveryFee,
       total,
       status,
-      isDemoOrder: true,
+      isDemoOrder: typeof item.isDemoOrder === 'boolean' ? item.isDemoOrder : false,
     });
   }
   return valid;
@@ -345,6 +346,18 @@ export const dataService = {
       return sanitizeOrders(parsed);
     } catch {
       return INITIAL_ORDERS;
+    }
+  },
+
+  loadReceipts(): Order[] {
+    try {
+      const raw = window.localStorage.getItem(STORAGE_KEYS.receipts);
+      if (raw === null) return [];
+      const parsed = safeParseJson(raw);
+      if (!Array.isArray(parsed)) return [];
+      return sanitizeOrders(parsed);
+    } catch {
+      return [];
     }
   },
 

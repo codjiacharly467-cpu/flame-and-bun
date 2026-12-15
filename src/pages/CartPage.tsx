@@ -25,7 +25,7 @@ export const CartPage: React.FC = () => {
     <>
       <PageMeta
         title={`Your Bag (${cartCount}) — ${settings.name}`}
-        description="Review your selected items, adjust quantities, and proceed to demo checkout."
+        description="Review your selected items, adjust quantities, and proceed to checkout."
       />
 
       <section className="py-12 sm:py-16 bg-obsidian min-h-[75vh]">

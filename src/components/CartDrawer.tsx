@@ -74,7 +74,7 @@ export const CartDrawer: React.FC = () => {
                 </span>
               ) : (
                 <span className="text-emerald-400 font-semibold">
-                  You unlocked free demo delivery!
+                  You unlocked free delivery!
                 </span>
               )}
               <span className="font-mono text-muted">

@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Eye, Search, ShoppingCart, SlidersHorizontal, X } from 'lucide-react';
+import { Eye, RefreshCw, Search, ShoppingCart, SlidersHorizontal, X } from 'lucide-react';
 import { useStore } from '../../context/StoreContext';
 import { OrderStatus } from '../../types';
 import { PageMeta } from '../../components/PageMeta';
@@ -36,7 +36,8 @@ function getStatusBadgeClass(status: OrderStatus): string {
 }
 
 export const AdminOrdersPage: React.FC = () => {
-  const { orders, updateOrderStatus, settings } = useStore();
+  const { orders, updateOrderStatus, settings, isLiveBackend, isSyncingAdmin, refreshAdminData } =
+    useStore();
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState<'All' | OrderStatus>('All');
   const [sortBy, setSortBy] = useState<OrderSort>('newest');
@@ -94,13 +95,28 @@ export const AdminOrdersPage: React.FC = () => {
       />
 
       <div className="space-y-6">
-        <div>
-          <h1 className="font-display text-4xl font-extrabold uppercase text-white">
-            Order Management ({orders.length})
-          </h1>
-          <p className="text-sm text-muted mt-1">
-            Review demo customer orders and transition statuses in real time.
-          </p>
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h1 className="font-display text-4xl font-extrabold uppercase text-white">
+              Order Management ({orders.length})
+            </h1>
+            <p className="text-sm text-muted mt-1">
+              {isLiveBackend
+                ? 'Live customer orders synchronized in real time via Supabase.'
+                : 'Review demo customer orders and transition statuses in real time.'}
+            </p>
+          </div>
+          {isLiveBackend && (
+            <button
+              type="button"
+              onClick={() => void refreshAdminData()}
+              disabled={isSyncingAdmin}
+              className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-charcoal px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-cream hover:border-flame/50 hover:text-flame transition-colors disabled:opacity-60 self-start"
+            >
+              <RefreshCw className={`w-3.5 h-3.5 ${isSyncingAdmin ? 'animate-spin' : ''}`} />
+              {isSyncingAdmin ? 'Syncing...' : 'Refresh Orders'}
+            </button>
+          )}
         </div>
 
         {/* Filters */}

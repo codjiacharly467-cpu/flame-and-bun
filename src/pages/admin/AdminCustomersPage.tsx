@@ -12,7 +12,7 @@ interface EnrichedCustomer {
 }
 
 export const AdminCustomersPage: React.FC = () => {
-  const { customers, orders, settings } = useStore();
+  const { customers, orders, settings, isLiveBackend } = useStore();
   const [search, setSearch] = useState('');
   const [selectedCustomerId, setSelectedCustomerId] = useState<string | null>(null);
 
@@ -69,7 +69,9 @@ export const AdminCustomersPage: React.FC = () => {
             Customer Directory ({customers.length})
           </h1>
           <p className="text-sm text-muted mt-1">
-            Inspect customer contact details and complete order history (seeded + live checkouts).
+            {isLiveBackend
+              ? 'Inspect customer contact details and complete order history.'
+              : 'Inspect customer contact details and complete order history (seeded + live checkouts).'}
           </p>
         </div>
 
@@ -163,7 +165,7 @@ export const AdminCustomersPage: React.FC = () => {
             <div className="flex items-start justify-between border-b border-white/10 pb-4">
               <div>
                 <span className="text-[11px] font-bold uppercase tracking-widest text-flame">
-                  Demo Customer Profile
+                  {isLiveBackend ? 'Customer Profile' : 'Demo Customer Profile'}
                 </span>
                 <h2
                   id="admin-customer-modal-title"

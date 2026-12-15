@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowLeft, CheckCircle2, Info, ShoppingBag, Store, Truck } from 'lucide-react';
+import { AlertCircle, ArrowLeft, CheckCircle2, Info, ShoppingBag, Store, Truck } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { FulfillmentMethod } from '../types';
 import { PageMeta } from '../components/PageMeta';
@@ -16,13 +16,14 @@ interface CheckoutErrors {
 export const CheckoutPage: React.FC = () => {
   const navigate = useNavigate();
   const {
+    isLiveBackend,
     cartDetailedItems,
     cartCount,
     cartSubtotal,
     hasUnavailableCartItems,
     removeFromCart,
     getDeliveryFee,
-    placeDemoOrder,
+    placeOrder,
     settings,
   } = useStore();
 
@@ -33,6 +34,7 @@ export const CheckoutPage: React.FC = () => {
   const [deliveryAddress, setDeliveryAddress] = useState('');
   const [instructions, setInstructions] = useState('');
   const [errors, setErrors] = useState<CheckoutErrors>({});
+  const [submitError, setSubmitError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const deliveryFee = getDeliveryFee(method);
@@ -49,16 +51,17 @@ export const CheckoutPage: React.FC = () => {
     return next;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (hasUnavailableCartItems) return;
+    if (hasUnavailableCartItems || isSubmitting) return;
+    setSubmitError('');
     const nextErrors = validate();
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
 
     setIsSubmitting(true);
-    window.setTimeout(() => {
-      const order = placeDemoOrder({
+    try {
+      const result = await placeOrder({
         customerName,
         customerEmail,
         customerPhone,
@@ -66,11 +69,14 @@ export const CheckoutPage: React.FC = () => {
         deliveryAddress,
         instructions,
       });
-      setIsSubmitting(false);
-      if (order) {
-        navigate(`/order-confirmation/${order.id}`);
+      if (result.order) {
+        navigate(`/order-confirmation/${result.order.id}`);
+      } else if (result.error) {
+        setSubmitError(result.error);
       }
-    }, 350);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   if (cartDetailedItems.length === 0) {
@@ -84,7 +90,7 @@ export const CheckoutPage: React.FC = () => {
               Your Bag Is Empty
             </h1>
             <p className="text-sm text-muted">
-              Add at least one menu item before proceeding to demo checkout.
+              Add at least one menu item before proceeding to checkout.
             </p>
             <Link
               to="/menu"
@@ -101,8 +107,12 @@ export const CheckoutPage: React.FC = () => {
   return (
     <>
       <PageMeta
-        title={`Demo Checkout — ${settings.name}`}
-        description="Complete your simulated demo order at FLAME & BUN."
+        title={`${isLiveBackend ? 'Checkout' : 'Demo Checkout'} — ${settings.name}`}
+        description={
+          isLiveBackend
+            ? `Complete your order at ${settings.name}.`
+            : 'Complete your simulated demo order at FLAME & BUN.'
+        }
       />
 
       <section className="py-12 sm:py-16 bg-obsidian min-h-[80vh]">
@@ -115,19 +125,31 @@ export const CheckoutPage: React.FC = () => {
             Back to Bag
           </Link>
 
-          {/* Honest Demo Banner */}
-          <div className="mb-8 rounded-2xl bg-flame/10 border border-flame/35 p-4 flex items-start gap-3">
-            <Info className="w-5 h-5 text-flame shrink-0 mt-0.5" />
-            <div className="text-xs sm:text-sm text-cream/90">
-              <strong className="text-white">Simulated Demo Checkout:</strong> No payment is
-              processed and no real restaurant order is transmitted. Placed orders are saved locally
-              and appear immediately inside the{' '}
-              <Link to="/admin/dashboard" className="text-flame underline font-semibold">
-                Demo Admin Dashboard
-              </Link>
-              .
+          {/* Demo Mode Banner (only shown when no live backend is configured) */}
+          {!isLiveBackend && (
+            <div className="mb-8 rounded-2xl bg-flame/10 border border-flame/35 p-4 flex items-start gap-3">
+              <Info className="w-5 h-5 text-flame shrink-0 mt-0.5" />
+              <div className="text-xs sm:text-sm text-cream/90">
+                <strong className="text-white">Simulated Demo Checkout:</strong> No payment is
+                processed and no real restaurant order is transmitted. Placed orders are saved locally
+                and appear immediately inside the{' '}
+                <Link to="/admin/dashboard" className="text-flame underline font-semibold">
+                  Demo Admin Dashboard
+                </Link>
+                .
+              </div>
             </div>
-          </div>
+          )}
+
+          {submitError && (
+            <div
+              role="alert"
+              className="mb-6 rounded-2xl bg-red-500/10 border border-red-500/35 p-4 flex items-start gap-3 text-xs sm:text-sm text-red-300"
+            >
+              <AlertCircle className="w-5 h-5 text-red-400 shrink-0 mt-0.5" />
+              <span>{submitError}</span>
+            </div>
+          )}
 
           <form onSubmit={handleSubmit} noValidate className="grid grid-cols-1 lg:grid-cols-12 gap-8">
             {/* Left Form */}
@@ -367,7 +389,9 @@ export const CheckoutPage: React.FC = () => {
                 </div>
 
                 <div className="flex justify-between items-baseline">
-                  <span className="font-bold text-white">Total Due (Demo)</span>
+                  <span className="font-bold text-white">
+                    {isLiveBackend ? 'Total Due' : 'Total Due (Demo)'}
+                  </span>
                   <span className="font-mono text-3xl font-bold text-flame">
                     {formatPrice(total)}
                   </span>
@@ -386,7 +410,11 @@ export const CheckoutPage: React.FC = () => {
                   className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-flame px-6 py-4 text-xs font-extrabold uppercase tracking-wider text-obsidian hover:bg-flame-hover transition-all disabled:opacity-60 disabled:cursor-not-allowed"
                 >
                   <CheckCircle2 className="w-4 h-4" />
-                  {isSubmitting ? 'Placing Demo Order...' : 'Place Simulated Demo Order'}
+                  {isSubmitting
+                    ? 'Sending Order...'
+                    : isLiveBackend
+                      ? 'Confirm & Place Order'
+                      : 'Place Simulated Demo Order'}
                 </button>
               </div>
             </aside>

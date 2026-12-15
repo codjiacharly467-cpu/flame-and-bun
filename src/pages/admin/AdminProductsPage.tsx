@@ -144,7 +144,7 @@ export const AdminProductsPage: React.FC = () => {
     reader.readAsDataURL(file);
   };
 
-  const handleSave = (e: React.FormEvent) => {
+  const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
     setFormError('');
 
@@ -183,11 +183,12 @@ export const AdminProductsPage: React.FC = () => {
     };
 
     if (editingId) {
-      updateProduct(editingId, payload);
+      const ok = await updateProduct(editingId, payload);
+      if (ok) setModalOpen(false);
     } else {
-      createProduct(payload);
+      const created = await createProduct(payload);
+      if (created) setModalOpen(false);
     }
-    setModalOpen(false);
   };
 
   return (

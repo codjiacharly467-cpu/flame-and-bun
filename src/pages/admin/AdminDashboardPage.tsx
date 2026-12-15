@@ -7,6 +7,7 @@ import {
   DollarSign,
   Info,
   Package,
+  RefreshCw,
   ShoppingBag,
   TrendingUp,
   Users,
@@ -27,7 +28,8 @@ const STATUS_DISTRIBUTION_ORDER: Array<{ status: OrderStatus; color: string }> =
 ];
 
 export const AdminDashboardPage: React.FC = () => {
-  const { orders, products, customers, settings } = useStore();
+  const { orders, products, customers, settings, isLiveBackend, isSyncingAdmin, refreshAdminData } =
+    useStore();
 
   const metrics = useMemo(() => {
     const activeOrders = orders.filter((o) => o.status !== 'Cancelled');
@@ -136,21 +138,34 @@ export const AdminDashboardPage: React.FC = () => {
               Dashboard Overview
             </h1>
             <p className="text-sm text-muted mt-1">
-              All metrics below are computed directly from stored demonstration orders, catalog
-              items, and customer records.
+              {isLiveBackend
+                ? 'Live metrics computed directly from your Supabase orders, menu catalog, and customers.'
+                : 'All metrics below are computed directly from stored demonstration orders, catalog items, and customer records.'}
             </p>
           </div>
-          <span className="inline-flex items-center gap-2 rounded-full bg-flame/15 border border-flame/35 px-3.5 py-1.5 text-xs font-semibold text-flame self-start">
-            <Info className="w-3.5 h-3.5" />
-            Derived Demo Data Only
-          </span>
+          {isLiveBackend ? (
+            <button
+              type="button"
+              onClick={() => void refreshAdminData()}
+              disabled={isSyncingAdmin}
+              className="inline-flex items-center gap-2 rounded-xl border border-emerald-500/35 bg-emerald-500/10 px-4 py-2 text-xs font-bold uppercase tracking-wider text-emerald-300 hover:bg-emerald-500/20 transition-colors disabled:opacity-60 self-start"
+            >
+              <RefreshCw className={`w-3.5 h-3.5 ${isSyncingAdmin ? 'animate-spin' : ''}`} />
+              {isSyncingAdmin ? 'Syncing...' : 'Live Sync'}
+            </button>
+          ) : (
+            <span className="inline-flex items-center gap-2 rounded-full bg-flame/15 border border-flame/35 px-3.5 py-1.5 text-xs font-semibold text-flame self-start">
+              <Info className="w-3.5 h-3.5" />
+              Derived Demo Data Only
+            </span>
+          )}
         </div>
 
         {/* KPI Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
           <div className="rounded-2xl bg-charcoal border border-white/10 p-5 space-y-2">
             <div className="flex items-center justify-between text-xs text-muted uppercase tracking-wider font-semibold">
-              <span>Demo Revenue</span>
+              <span>{isLiveBackend ? 'Revenue' : 'Demo Revenue'}</span>
               <DollarSign className="w-4 h-4 text-flame" />
             </div>
             <p className="font-mono text-2xl font-bold text-white">
@@ -196,7 +211,9 @@ export const AdminDashboardPage: React.FC = () => {
               <Users className="w-4 h-4 text-flame" />
             </div>
             <p className="font-mono text-2xl font-bold text-white">{metrics.totalCustomers}</p>
-            <p className="text-[11px] text-muted">Recorded demo profiles</p>
+            <p className="text-[11px] text-muted">
+              {isLiveBackend ? 'Registered customers' : 'Recorded demo profiles'}
+            </p>
           </div>
 
           <div className="rounded-2xl bg-charcoal border border-white/10 p-5 space-y-2">
@@ -221,7 +238,9 @@ export const AdminDashboardPage: React.FC = () => {
                   Recorded Revenue By Date
                 </h2>
                 <p className="text-xs text-muted">
-                  Aggregated directly from stored non-cancelled demonstration orders
+                  {isLiveBackend
+                    ? 'Aggregated from non-cancelled customer orders'
+                    : 'Aggregated directly from stored non-cancelled demonstration orders'}
                 </p>
               </div>
               <span className="font-mono text-xs font-semibold text-flame bg-flame/10 border border-flame/30 rounded-lg px-2.5 py-1">
@@ -231,7 +250,7 @@ export const AdminDashboardPage: React.FC = () => {
 
             {dailyRevenueSeries.length === 0 ? (
               <div className="h-48 flex items-center justify-center text-xs text-muted">
-                No active demo orders recorded yet.
+                No active orders recorded yet.
               </div>
             ) : (
               <div className="h-56 flex items-end justify-between gap-3 pt-6 px-2 border-b border-white/10 pb-3">
@@ -376,10 +395,12 @@ export const AdminDashboardPage: React.FC = () => {
           <div className="p-6 border-b border-white/10 flex items-center justify-between gap-4">
             <div>
               <h2 className="font-display text-2xl font-bold uppercase text-white">
-                Recent Demo Orders
+                {isLiveBackend ? 'Recent Orders' : 'Recent Demo Orders'}
               </h2>
               <p className="text-xs text-muted">
-                Latest orders placed from the storefront or seeded demo data
+                {isLiveBackend
+                  ? 'Latest orders submitted from the storefront'
+                  : 'Latest orders placed from the storefront or seeded demo data'}
               </p>
             </div>
             <Link
