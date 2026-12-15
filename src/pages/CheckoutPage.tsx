@@ -131,12 +131,8 @@ export const CheckoutPage: React.FC = () => {
               <Info className="w-5 h-5 text-flame shrink-0 mt-0.5" />
               <div className="text-xs sm:text-sm text-cream/90">
                 <strong className="text-white">Simulated Demo Checkout:</strong> No payment is
-                processed and no real restaurant order is transmitted. Placed orders are saved locally
-                and appear immediately inside the{' '}
-                <Link to="/admin/dashboard" className="text-flame underline font-semibold">
-                  Demo Admin Dashboard
-                </Link>
-                .
+                processed and no real restaurant order is transmitted. Placed orders are saved
+                locally in your browser.
               </div>
             </div>
           )}

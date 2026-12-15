@@ -13,7 +13,7 @@ const NAV_LINKS = [
 ];
 
 export const Navbar: React.FC = () => {
-  const { cartCount, setCartOpen, settings } = useStore();
+  const { cartCount, setCartOpen, settings, adminUser } = useStore();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
@@ -36,16 +36,6 @@ export const Navbar: React.FC = () => {
           : 'bg-obsidian/80 backdrop-blur-md border-b border-white/[0.06]'
       }`}
     >
-      {/* Top Demo Banner */}
-      <div className="bg-charcoal border-b border-white/[0.06] px-4 py-1.5 text-center text-[11px] text-muted">
-        <span>
-          Portfolio Demo Concept — <strong className="text-cream">{settings.name}</strong> ·{' '}
-          <Link to="/admin/login" className="text-flame hover:underline font-medium">
-            Try Admin Console
-          </Link>
-        </span>
-      </div>
-
       <nav
         aria-label="Primary navigation"
         className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-18 py-3.5 flex items-center justify-between gap-4"
@@ -81,14 +71,16 @@ export const Navbar: React.FC = () => {
 
         {/* Right Actions */}
         <div className="flex items-center gap-2.5 sm:gap-3">
-          <Link
-            to="/admin/login"
-            className="hidden md:inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-charcoal px-3 py-2 text-xs font-semibold text-muted hover:text-white hover:border-white/25 transition-colors"
-            title="Restaurant Admin Portal"
-          >
-            <Lock className="w-3.5 h-3.5 text-flame" />
-            Admin
-          </Link>
+          {adminUser && (
+            <Link
+              to="/admin/dashboard"
+              className="hidden md:inline-flex items-center gap-1.5 rounded-xl border border-flame/40 bg-flame/10 px-3 py-2 text-xs font-semibold text-flame hover:bg-flame hover:text-obsidian transition-colors"
+              title="Restaurant Admin Portal"
+            >
+              <Lock className="w-3.5 h-3.5" />
+              Admin
+            </Link>
+          )}
 
           <button
             type="button"
@@ -142,14 +134,20 @@ export const Navbar: React.FC = () => {
               {link.label}
             </NavLink>
           ))}
-          <div className="pt-3 border-t border-white/10 grid grid-cols-2 gap-3">
-            <Link
-              to="/admin/login"
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-obsidian px-4 py-3 text-xs font-bold uppercase tracking-wider text-cream"
-            >
-              <Lock className="w-3.5 h-3.5 text-flame" />
-              Admin Demo
-            </Link>
+          <div
+            className={`pt-3 border-t border-white/10 grid gap-3 ${
+              adminUser ? 'grid-cols-2' : 'grid-cols-1'
+            }`}
+          >
+            {adminUser && (
+              <Link
+                to="/admin/dashboard"
+                className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-flame/40 bg-flame/10 px-4 py-3 text-xs font-bold uppercase tracking-wider text-flame"
+              >
+                <Lock className="w-3.5 h-3.5" />
+                Admin
+              </Link>
+            )}
             <Link
               to="/menu"
               className="inline-flex items-center justify-center rounded-xl bg-flame px-4 py-3 text-xs font-extrabold uppercase tracking-wider text-obsidian"

@@ -5,7 +5,7 @@ import { useStore } from '../context/StoreContext';
 import { BrandLogo } from './BrandLogo';
 
 export const Footer: React.FC = () => {
-  const { settings, products } = useStore();
+  const { settings, products, adminUser, isLiveBackend } = useStore();
 
   return (
     <footer className="bg-obsidian border-t border-white/10 pt-16 pb-10">
@@ -80,12 +80,17 @@ export const Footer: React.FC = () => {
             </ul>
           </div>
 
-          {/* Ordering & Admin */}
+          {/* Ordering */}
           <div>
             <h3 className="font-display text-lg font-bold uppercase tracking-wider text-white mb-4">
-              Ordering &amp; Portal
+              Ordering
             </h3>
             <ul className="space-y-2.5 text-sm text-muted">
+              <li>
+                <Link to="/menu" className="hover:text-flame transition-colors">
+                  Order Online
+                </Link>
+              </li>
               <li>
                 <Link to="/cart" className="hover:text-flame transition-colors">
                   Shopping Bag
@@ -93,19 +98,19 @@ export const Footer: React.FC = () => {
               </li>
               <li>
                 <Link to="/checkout" className="hover:text-flame transition-colors">
-                  Demo Checkout
+                  Checkout
                 </Link>
               </li>
-              <li>
-                <Link to="/admin/login" className="hover:text-flame transition-colors">
-                  Admin Login (Demo)
-                </Link>
-              </li>
-              <li>
-                <Link to="/admin/dashboard" className="hover:text-flame transition-colors">
-                  Admin Dashboard
-                </Link>
-              </li>
+              {adminUser && (
+                <li>
+                  <Link
+                    to="/admin/dashboard"
+                    className="text-flame hover:text-flame-hover font-semibold transition-colors"
+                  >
+                    Admin Dashboard
+                  </Link>
+                </li>
+              )}
             </ul>
           </div>
 
@@ -138,11 +143,12 @@ export const Footer: React.FC = () => {
 
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
           <p>
-            © {new Date().getFullYear()} {settings.name}. Fictional restaurant website &amp; admin
-            portfolio project.
+            © {new Date().getFullYear()} {settings.name}. All rights reserved.
           </p>
           <p className="text-center sm:text-right">
-            Demo mode only — orders, reviews &amp; authentication run locally in your browser.
+            {isLiveBackend
+              ? `${settings.tagline} · Crafted fresh to order.`
+              : 'Demo mode — orders run locally in your browser.'}
           </p>
         </div>
       </div>

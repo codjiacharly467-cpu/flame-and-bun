@@ -127,7 +127,8 @@ export const AdminDashboardPage: React.FC = () => {
     <>
       <PageMeta
         title={`Admin Dashboard — ${settings.name}`}
-        description="Live statistics derived from recorded FLAME & BUN demonstration orders, products, and customers."
+        description="Restaurant administration dashboard."
+        noIndex
       />
 
       <div className="space-y-6">

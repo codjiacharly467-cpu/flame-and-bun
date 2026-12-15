@@ -104,7 +104,7 @@ export const MenuPage: React.FC = () => {
               </h1>
               <p className="text-sm sm:text-base text-muted mt-2 max-w-2xl">
                 Every item is cooked fresh to order. Filter by category, price, or search by
-                ingredient—updates made in the Admin Console sync here immediately.
+                ingredient to build your feast.
               </p>
             </div>
             <div className="inline-flex items-center gap-3 rounded-2xl bg-obsidian border border-white/10 px-4 py-3 text-xs">
@@ -122,7 +122,7 @@ export const MenuPage: React.FC = () => {
       </section>
 
       {/* Filters & Controls */}
-      <section className="md:sticky md:top-[96px] z-30 bg-obsidian/95 backdrop-blur-lg border-b border-white/10 py-4">
+      <section className="md:sticky md:top-[72px] z-30 bg-obsidian/95 backdrop-blur-lg border-b border-white/10 py-4">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-4">
           {/* Category Pills */}
           <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">

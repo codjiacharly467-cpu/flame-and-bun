@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter, Link, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { StoreProvider } from './context/StoreContext';
 import { PublicLayout } from './components/PublicLayout';
@@ -11,14 +11,36 @@ import { ContactPage } from './pages/ContactPage';
 import { CartPage } from './pages/CartPage';
 import { CheckoutPage } from './pages/CheckoutPage';
 import { OrderConfirmationPage } from './pages/OrderConfirmationPage';
-import { AdminLoginPage } from './pages/admin/AdminLoginPage';
 import { ProtectedAdminRoute } from './components/admin/ProtectedAdminRoute';
-import { AdminLayout } from './components/admin/AdminLayout';
-import { AdminDashboardPage } from './pages/admin/AdminDashboardPage';
-import { AdminProductsPage } from './pages/admin/AdminProductsPage';
-import { AdminOrdersPage } from './pages/admin/AdminOrdersPage';
-import { AdminCustomersPage } from './pages/admin/AdminCustomersPage';
-import { AdminSettingsPage } from './pages/admin/AdminSettingsPage';
+
+// Code-split admin views so public visitors never download the admin bundle
+const AdminLoginPage = lazy(() =>
+  import('./pages/admin/AdminLoginPage').then((m) => ({ default: m.AdminLoginPage }))
+);
+const AdminLayout = lazy(() =>
+  import('./components/admin/AdminLayout').then((m) => ({ default: m.AdminLayout }))
+);
+const AdminDashboardPage = lazy(() =>
+  import('./pages/admin/AdminDashboardPage').then((m) => ({ default: m.AdminDashboardPage }))
+);
+const AdminProductsPage = lazy(() =>
+  import('./pages/admin/AdminProductsPage').then((m) => ({ default: m.AdminProductsPage }))
+);
+const AdminOrdersPage = lazy(() =>
+  import('./pages/admin/AdminOrdersPage').then((m) => ({ default: m.AdminOrdersPage }))
+);
+const AdminCustomersPage = lazy(() =>
+  import('./pages/admin/AdminCustomersPage').then((m) => ({ default: m.AdminCustomersPage }))
+);
+const AdminSettingsPage = lazy(() =>
+  import('./pages/admin/AdminSettingsPage').then((m) => ({ default: m.AdminSettingsPage }))
+);
+
+const AdminLoadingFallback: React.FC = () => (
+  <div className="min-h-screen bg-[#0D0D0E] text-white flex items-center justify-center">
+    <div className="h-8 w-8 rounded-full border-2 border-flame border-t-transparent animate-spin" />
+  </div>
+);
 
 const ScrollToTop: React.FC = () => {
   const { pathname } = useLocation();
@@ -66,13 +88,22 @@ export const App: React.FC = () => {
             <Route path="*" element={<NotFoundPage />} />
           </Route>
 
-          {/* Admin Routes */}
-          <Route path="/admin/login" element={<AdminLoginPage />} />
+          {/* Private Admin Routes (lazy-loaded & protected) */}
+          <Route
+            path="/admin/login"
+            element={
+              <Suspense fallback={<AdminLoadingFallback />}>
+                <AdminLoginPage />
+              </Suspense>
+            }
+          />
           <Route
             path="/admin"
             element={
               <ProtectedAdminRoute>
-                <AdminLayout />
+                <Suspense fallback={<AdminLoadingFallback />}>
+                  <AdminLayout />
+                </Suspense>
               </ProtectedAdminRoute>
             }
           >
@@ -82,6 +113,7 @@ export const App: React.FC = () => {
             <Route path="orders" element={<AdminOrdersPage />} />
             <Route path="customers" element={<AdminCustomersPage />} />
             <Route path="settings" element={<AdminSettingsPage />} />
+            <Route path="*" element={<Navigate to="/admin/dashboard" replace />} />
           </Route>
         </Routes>
         <ToastContainer />

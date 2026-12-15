@@ -60,7 +60,8 @@ export const AdminCustomersPage: React.FC = () => {
     <>
       <PageMeta
         title={`Customers — ${settings.name} Admin`}
-        description="View demo customer profiles and order history."
+        description="Customer directory and order history."
+        noIndex
       />
 
       <div className="space-y-6">

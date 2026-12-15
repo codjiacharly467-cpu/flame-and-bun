@@ -102,7 +102,7 @@ interface StoreContextValue {
   // Admin Auth
   adminUser: AdminUser | null;
   loginAdmin: (email: string, password: string) => Promise<{ ok: boolean; error?: string }>;
-  logoutAdmin: () => void;
+  logoutAdmin: () => Promise<void>;
 
   // Product detail modal
   selectedProduct: Product | null;
@@ -362,7 +362,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         setAdminUser(null);
         return;
       }
-      if (adminRow) {
+      if (adminRow && adminRow.email.toLowerCase() === email.toLowerCase()) {
         setAdminUser({
           email,
           name: email.split('@')[0],
@@ -371,6 +371,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         });
         await loadAdminData(false);
       } else {
+        await client.auth.signOut();
         setAdminUser(null);
       }
     };
@@ -1107,13 +1108,13 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     [addToast, loadAdminData]
   );
 
-  const logoutAdmin = useCallback(() => {
+  const logoutAdmin = useCallback(async () => {
+    setAdminUser(null);
     if (isSupabaseConfigured && supabase) {
-      void supabase.auth.signOut();
       setOrders([]);
       setCustomers([]);
+      await supabase.auth.signOut();
     }
-    setAdminUser(null);
     addToast('Signed out', 'You have exited the admin console.', 'info');
   }, [addToast]);
 

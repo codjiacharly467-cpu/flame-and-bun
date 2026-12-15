@@ -1,13 +1,13 @@
 import React from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowRight, CheckCircle2, Clock, Info, MapPin, ShieldCheck, Store } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Clock, Info, MapPin, Store } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { PageMeta } from '../components/PageMeta';
 import { formatDateTime, formatPrice } from '../utils/formatters';
 
 export const OrderConfirmationPage: React.FC = () => {
   const { orderId } = useParams<{ orderId: string }>();
-  const { getOrderById, settings, isLiveBackend } = useStore();
+  const { getOrderById, settings } = useStore();
   const order = orderId ? getOrderById(orderId) : undefined;
 
   if (!order) {
@@ -69,11 +69,7 @@ export const OrderConfirmationPage: React.FC = () => {
                 <span>
                   This is a simulated demonstration order saved in your browser&apos;s{' '}
                   <code className="text-flame">localStorage</code>. No payment was charged and no
-                  external restaurant kitchen received this ticket. You can manage its status in{' '}
-                  <Link to="/admin/orders" className="text-flame underline font-semibold">
-                    Admin Orders
-                  </Link>
-                  .
+                  external restaurant kitchen received this ticket.
                 </span>
               </div>
             ) : (
@@ -219,15 +215,6 @@ export const OrderConfirmationPage: React.FC = () => {
                 Order More Food
                 <ArrowRight className="w-4 h-4" />
               </Link>
-              {!isLiveBackend && (
-                <Link
-                  to="/admin/orders"
-                  className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-obsidian px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white hover:border-flame/50 transition-colors"
-                >
-                  <ShieldCheck className="w-4 h-4 text-flame" />
-                  Track in Admin Demo
-                </Link>
-              )}
             </div>
           </div>
         </div>

@@ -63,7 +63,8 @@ export const AdminSettingsPage: React.FC = () => {
     <>
       <PageMeta
         title={`Restaurant Settings — ${settings.name} Admin`}
-        description="Configure FLAME & BUN brand name, hours, delivery fee, and social links."
+        description="Configure restaurant settings."
+        noIndex
       />
 
       <div className="space-y-6 max-w-4xl">

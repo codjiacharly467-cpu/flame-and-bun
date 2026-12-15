@@ -44,9 +44,9 @@ export const AdminLayout: React.FC = () => {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [sidebarOpen]);
 
-  const handleLogout = () => {
-    logoutAdmin();
-    navigate('/admin/login');
+  const handleLogout = async () => {
+    await logoutAdmin();
+    navigate('/', { replace: true });
   };
 
   const SidebarContent = () => (

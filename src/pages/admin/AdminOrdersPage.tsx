@@ -91,7 +91,8 @@ export const AdminOrdersPage: React.FC = () => {
     <>
       <PageMeta
         title={`Order Management — ${settings.name} Admin`}
-        description="Track and update simulated customer orders."
+        description="Manage customer orders."
+        noIndex
       />
 
       <div className="space-y-6">

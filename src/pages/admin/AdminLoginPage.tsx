@@ -8,7 +8,7 @@ import { PageMeta } from '../../components/PageMeta';
 import { isValidEmail } from '../../utils/formatters';
 
 export const AdminLoginPage: React.FC = () => {
-  const { adminUser, loginAdmin, settings } = useStore();
+  const { adminUser, adminAuthLoading, loginAdmin, settings } = useStore();
   const navigate = useNavigate();
   const location = useLocation();
   const redirectTarget =
@@ -55,11 +55,20 @@ export const AdminLoginPage: React.FC = () => {
     navigate(redirectTarget, { replace: true });
   };
 
+  if (adminAuthLoading) {
+    return (
+      <div className="min-h-screen bg-[#0B0B0B] text-white flex items-center justify-center">
+        <div className="h-8 w-8 rounded-full border-2 border-flame border-t-transparent animate-spin" />
+      </div>
+    );
+  }
+
   return (
     <>
       <PageMeta
         title={`Admin Login — ${settings.name}`}
-        description="Sign in to the FLAME & BUN administration console."
+        description="Administrator sign in."
+        noIndex
       />
 
       <div className="min-h-screen bg-[#0B0B0B] text-white flex flex-col justify-center items-center px-4 py-12 relative overflow-hidden">

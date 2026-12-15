@@ -62,10 +62,6 @@ export const AboutPage: React.FC = () => {
               compromising on steakhouse-quality beef, crunchy hand-breaded chicken, and real
               scratch sauces?
             </p>
-            <p className="text-sm text-muted leading-relaxed">
-              Note: {settings.name} is a fictional gourmet burger brand created as a full-featured
-              commercial restaurant &amp; SaaS admin portfolio showcase.
-            </p>
           </div>
 
           <div className="lg:col-span-6 grid grid-cols-2 gap-4">

@@ -195,7 +195,8 @@ export const AdminProductsPage: React.FC = () => {
     <>
       <PageMeta
         title={`Menu Management — ${settings.name} Admin`}
-        description="Create, edit, delete, and manage availability for FLAME & BUN menu products."
+        description="Manage menu products."
+        noIndex
       />
 
       <div className="space-y-6">
